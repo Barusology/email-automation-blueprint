@@ -10,15 +10,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Email Automation Blueprint | Practical Email Automation Guide</title>
-<meta name="description" content="Learn how to plan, build, and test a permission-based welcome email automation with a free step-by-step guide and practical examples.">
+<title>Email Automation Blueprint | Workflow Guide &amp; Templates</title>
+<meta name="description" content="Learn to build permission-based email automations: welcome sequences, cart recovery workflows, templates and a free planner.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="google-adsense-account" content="ca-pub-5817549134036094">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5817549134036094" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://emailpro.website/">
 <meta property="og:title" content="The Email Automation Blueprint | Practical Email Automation Guide">
-<meta property="og:description" content="Learn how to plan, build, and test a permission-based welcome email automation with a free step-by-step guide and practical examples.">
+<meta property="og:description" content="Step-by-step email automation projects, DNS authentication checklists (SPF, DKIM, DMARC), and client SOPs.">
 <meta property="og:url" content="https://emailpro.website/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="The Email Automation Blueprint">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F5YG9RNCLN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -29,6 +31,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0B2A4A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://emailpro.website/#organization",
+      "name": "The Email Automation Blueprint",
+      "url": "https://emailpro.website/",
+      "logo": "https://emailpro.website/favicon.svg",
+      "email": "contact@emailpro.website",
+      "parentOrganization": { "@type": "Organization", "name": "Barusology Initiative" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://emailpro.website/#website",
+      "url": "https://emailpro.website/",
+      "name": "The Email Automation Blueprint",
+      "publisher": { "@id": "https://emailpro.website/#organization" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need any technical or marketing experience?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The guide assumes you have never built an automation before. Every step is a do-this instruction with a screenshot-level walkthrough." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which email platform do I need?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Any of Mailchimp, Kit, ActiveCampaign, Brevo, Klaviyo, or HubSpot. Every workflow is built using trigger-and-delay logic that works across all of them." }
+        },
+        {
+          "@type": "Question",
+          "name": "What format is the guide in?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You get a 32-page PDF plus an editable Word file so you can adapt the templates, worksheets, and SOPs with your own branding." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -269,7 +315,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .split-card{border-radius:10px;padding:26px 24px;}
   .split-card.yes{background:#EAF4EE;border:1px solid #cfe6d9;}
   .split-card.no{background:#F7EDEA;border:1px solid #ecd6cf;}
-  .split-card h4{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin-bottom:14px;}
+  .split-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin-bottom:14px;}
   .split-card ul{margin:0;padding-left:20px;}
   .split-card li{margin-bottom:9px;font-size:0.94rem;color:var(--ink-soft);}
 
@@ -348,6 +394,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .logo-text{display:none;}
   }
 </style>
+  <script>(function(s){s.dataset.zone='12339044',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -358,10 +405,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav aria-label="Main navigation">
   <div class="wrap">
     <div class="logo"><span class="mark">✉</span><span class="logo-text">The Email Automation Blueprint</span></div>
-    <a href="welcome-email-automation-guide.html" class="btn-ghost">Free guide</a>
-    <a href="welcome-email-automation-planner.html" class="btn-ghost">Free planner</a>
-    <a href="welcome-email-automation-testing-checklist.html" class="btn-ghost">Testing checklist</a>
-    <a href="about-us.html" class="btn-ghost">About</a>
+    <a href="welcome-email-automation-guide" class="btn-ghost">Free guide</a>
+    <a href="welcome-email-automation-planner" class="btn-ghost">Free planner</a>
+    <a href="welcome-email-automation-testing-checklist" class="btn-ghost">Testing checklist</a>
+    <a href="/blog" class="btn-ghost">Blog</a>
+    <a href="about-us" class="btn-ghost">About</a>
     <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="navbtn">Get the Blueprint →</a>
   </div>
 </nav>
@@ -381,7 +429,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="sub">Start with a free, practical walkthrough of a permission-based welcome sequence. Explore the paid Blueprint for additional guided projects, editable templates, and client-service workflows.</p>
 
     <div class="cta-row">
-      <a href="welcome-email-automation-guide.html" class="btn-primary">Read the free implementation guide</a>
+      <a href="welcome-email-automation-guide" class="btn-primary">Read the free implementation guide</a>
       <a href="#inside" class="btn-ghost">Explore the paid Blueprint ↓</a>
     </div>
     <div class="microcopy">Platform-independent guidance · Permission-based list practices · No revenue or outcome guarantees</div>
@@ -436,7 +484,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="stat"><div class="num">02</div><div class="lbl">Deliver the promised resource with a recognizable sender and a clear next step.</div></div>
       <div class="stat"><div class="num">03</div><div class="lbl">Measure delivery, engagement, and unsubscribes, then improve one thing at a time.</div></div>
     </div>
-    <p class="microcopy" style="margin-top:18px;color:var(--ink-soft);">Want the complete setup checklist and a sample sequence? <a href="welcome-email-automation-guide.html">Read the free welcome email automation guide</a>.</p>
+    <p class="microcopy" style="margin-top:18px;color:var(--ink-soft);">Want the complete setup checklist and a sample sequence? <a href="welcome-email-automation-guide">Read the free welcome email automation guide</a>.</p>
   </div>
 </section>
 
@@ -519,7 +567,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="section-title">Built for people who'd rather follow a checklist than stare at a blank dashboard.</h2>
     <div class="split">
       <div class="split-card yes">
-        <h4>✅ This is for you if…</h4>
+        <h3>✅ This is for you if…</h3>
         <ul>
           <li>You want structured practice with email automation tools and workflows</li>
           <li>You're comfortable clicking around inside a new piece of software</li>
@@ -528,7 +576,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
       </div>
       <div class="split-card no">
-        <h4>❌ This isn't for you if…</h4>
+        <h3>❌ This isn't for you if…</h3>
         <ul>
           <li>You're looking for a passive, no-effort income stream</li>
           <li>You want custom software development, not platform-based automation</li>
@@ -625,15 +673,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span>Educational product — results depend on your own effort and market.</span>
     <span>Powered by Barusology INITIATIVE Inc.</span>
     <nav aria-label="Footer">
-      <a href="welcome-email-automation-guide.html">Free implementation guide</a>
-      <a href="welcome-email-automation-planner.html">Free workflow planner</a>
-      <a href="welcome-email-automation-testing-checklist.html">Testing checklist</a>
-      <a href="about-us.html">About Us</a>
-      <a href="contact.html">Contact Us</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms-of-service.html">Terms of Service</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="mailto:barusology@gmail.com">Support: barusology@gmail.com</a>
+      <a href="welcome-email-automation-guide">Free implementation guide</a>
+      <a href="welcome-email-automation-planner">Free workflow planner</a>
+      <a href="welcome-email-automation-testing-checklist">Testing checklist</a>
+      <a href="/blog">Blog</a>
+      <a href="about-us">About Us</a>
+      <a href="contact">Contact Us</a>
+      <a href="privacy-policy">Privacy Policy</a>
+      <a href="terms-of-service">Terms of Service</a>
+      <a href="disclaimer">Disclaimer</a>
+      <a href="mailto:contact@emailpro.website">Support: contact@emailpro.website</a>
     </nav>
   </div>
 </footer>

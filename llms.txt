@@ -1,0 +1,20 @@
+# The Email Automation Blueprint
+> Practical, platform-independent guides, checklists, and templates for building permission-based email marketing automations.
+
+## Core Free Resources
+- [Free Implementation Guide](https://emailpro.website/welcome-email-automation-guide.html): Step-by-step walkthrough of a permission-based welcome email sequence.
+- [Free Workflow Planner](https://emailpro.website/welcome-email-automation-planner.html): Template for mapping triggers, delays, and conditional splits.
+- [Email Automation Testing Checklist](https://emailpro.website/welcome-email-automation-testing-checklist.html): Pre-launch QA checklist covering SPF, DKIM, DMARC, links, and suppression rules.
+- [What Is a Chatbot?](https://emailpro.website/blog/what-is-a-chatbot-and-how-to-use-one.html): Plain-English guide to chatbot types, setup, email integration, and measurement.
+
+## Paid Educational Product
+- [The Email Automation Blueprint ($5)](https://emailpro.website/): 32-page illustrated PDF and editable Word SOPs covering workspace setup, list building, welcome sequences, cart recovery, and client acquisition for Mailchimp, Kit, ActiveCampaign, Brevo, Klaviyo, and HubSpot.
+
+## Company and Legal
+- Operated by Barusology INITIATIVE Inc.
+- Support: contact@emailpro.website
+- [About](https://emailpro.website/about-us.html)
+- [Contact](https://emailpro.website/contact.html)
+- [Privacy Policy](https://emailpro.website/privacy-policy.html)
+- [Terms of Service](https://emailpro.website/terms-of-service.html)
+- [Disclaimer](https://emailpro.website/disclaimer.html)

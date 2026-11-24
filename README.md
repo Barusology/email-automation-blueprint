@@ -15,7 +15,7 @@ The offer currently presented on the page includes:
 - Pricing worksheets and audit checklists
 - A one-time purchase price of **$5**
 - A 30-day money-back guarantee
-- Customer support at barusology@gmail.com
+- Customer support at contact@emailpro.website
 
 ## Checkout
 
