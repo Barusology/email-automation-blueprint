@@ -136,6 +136,16 @@
       "permanent": true
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
       "source": "/privacy.html",
       "destination": "/privacy-policy",
       "permanent": true
@@ -153,6 +163,16 @@
     {
       "source": "/privacy-policy.html/",
       "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms-of-service",
       "permanent": true
     },
     {
