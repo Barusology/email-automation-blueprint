@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free DMARC Record Generator | Email Automation Blueprint</title>
+  <meta name="description" content="Generate a DMARC DNS TXT record for your domain. Choose a policy, add an aggregate report address, and get plain-English setup guidance.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://emailpro.website/tools/dmarc-record-generator">
+  <meta name="google-adsense-account" content="ca-pub-5817549134036094">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5817549134036094" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-docs.css">
+  <style>
+    .tool-shell{max-width:820px;margin:0 auto;padding:64px 24px}
+    .tool-card{background:#fff;border:1px solid var(--paper-line);border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 16px 40px rgba(7,27,47,.08)}
+    .tool-card label{display:block;font-weight:700;margin:22px 0 7px}
+    .tool-card input,.tool-card select{width:100%;min-height:48px;padding:10px 12px;font:inherit;border:1px solid #aeb9c1;border-radius:8px;background:#fff;color:var(--ink)}
+    .tool-card button{margin-top:24px;padding:13px 20px;border:0;border-radius:8px;background:var(--blue-deep);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .tool-card button:hover{background:#155b78}
+    .tool-output{min-height:3.5em;padding:16px;background:#071b2f;color:#f3efe4;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+    .tool-shell pre.code-block{padding:16px 18px;background:#071b2f;color:#f3efe4;border-radius:8px;overflow-x:auto;font:14px/1.6 ui-monospace,Consolas,monospace}
+    .tool-shell code{background:#EDE7D8;padding:2px 5px;border-radius:4px;font:0.92em ui-monospace,Consolas,monospace}
+    .tool-shell pre.code-block code{background:transparent;padding:0;font-size:inherit}
+    .tool-note{margin:24px 0;padding:16px 18px;background:#fff8e1;border-left:4px solid #e8a94a;border-radius:4px}
+    .tool-status{min-height:1.5em;color:#9a3412}
+    @media(max-width:600px){.tool-shell{padding:38px 16px}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="mark">✉</span><span class="logo-text">The Email Automation Blueprint</span></a>
+    <div class="nav-links">
+      <a href="/blog">Blog</a>
+      <a href="/welcome-email-automation-guide">Free guide</a>
+      <a href="/welcome-email-automation-planner">Planner</a>
+      <a href="/welcome-email-automation-testing-checklist">Checklist</a>
+      <a href="/tools/dmarc-record-generator" aria-current="page">DMARC tool</a>
+    </div>
+  </div>
+</nav>
+<main id="main-content" class="doc-body">
+  <article class="tool-shell">
+    <p class="mono">FREE EMAIL AUTHENTICATION TOOL</p>
+    <h1>DMARC Record Generator</h1>
+    <p class="hero-lede">Build a DMARC TXT record for your domain. Start with monitoring, review the reports, and make policy changes only after you know which services send mail for your domain.</p>
+
+    <section class="tool-card" aria-labelledby="generator-heading">
+      <h2 id="generator-heading">Build your record</h2>
+      <form id="dmarc-form">
+        <label for="domain">Domain name</label>
+        <input id="domain" name="domain" type="text" placeholder="example.com" autocomplete="url" required aria-describedby="domain-help">
+        <p id="domain-help">Enter the domain that appears after the @ sign in your email address. Do not include https:// or a path.</p>
+
+        <label for="policy">Policy</label>
+        <select id="policy" name="policy">
+          <option value="none">none — monitor only</option>
+          <option value="quarantine">quarantine — treat failing mail as suspicious</option>
+          <option value="reject">reject — reject failing mail</option>
+        </select>
+
+        <label for="rua">Aggregate report address (optional)</label>
+        <input id="rua" name="rua" type="email" placeholder="dmarc-reports@example.com" autocomplete="email">
+
+        <label for="pct">Percent of messages covered by the policy</label>
+        <input id="pct" name="pct" type="number" min="0" max="100" value="100" inputmode="numeric">
+        <p>DMARC reports can contain sensitive information about your mail traffic. Use an address and reporting service you trust.</p>
+
+        <button type="submit">Generate DMARC record</button>
+        <p class="tool-status" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2>Your TXT record</h2>
+      <pre class="tool-output" id="record" aria-live="polite">Complete the form and choose Generate DMARC record.</pre>
+      <p id="dns-host"></p>
+      <button type="button" id="copy-record" disabled>Copy record</button>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="tool-note"><strong>Start with <code>p=none</code>.</strong> Monitor reports first and confirm that legitimate sending services pass SPF or DKIM. Moving to quarantine or reject without checking can affect legitimate mail.</aside>
+
+    <h2>How to publish the record</h2>
+    <ol>
+      <li>Open the DNS settings for your domain.</li>
+      <li>Add a TXT record with the host name shown above.</li>
+      <li>Paste the generated value and save.</li>
+      <li>After DNS updates, look up the TXT record and review aggregate reports before changing the policy.</li>
+    </ol>
+    <p>This tool runs in your browser. It does not send or store the form values. For a broader workflow, see the <a href="/welcome-email-automation-testing-checklist">email automation testing checklist</a> and <a href="/blog/email-automation-best-practices">email automation best practices</a>.</p>
+
+    <h2>What SPF, DKIM and DMARC each do</h2>
+    <p>Email authentication uses three DNS records that work together. Receiving servers check them to decide whether a message claiming to come from your domain is trustworthy. The DMARC record is the policy layer: it tells receivers what to do when the other checks fail, and it asks them to send you reports about mail using your domain.</p>
+    <h3>SPF: who is allowed to send for your domain</h3>
+    <p><strong>Sender Policy Framework (SPF)</strong> is a TXT record on your root domain that lists the servers and services allowed to send mail using your domain in the envelope sender address (the Return-Path). It looks like <code>v=spf1 include:_spf.google.com include:sendgrid.net ~all</code>. A domain must have exactly one SPF record, SPF allows at most 10 DNS lookups, and every sending service you use should be included. Stacking too many <code>include:</code> entries is the usual cause of an "SPF permerror: too many DNS lookups."</p>
+    <h3>DKIM: proof the message was not altered</h3>
+    <p><strong>DomainKeys Identified Mail (DKIM)</strong> adds a cryptographic signature to each message. Your sending platform signs with a private key, and receivers fetch the matching public key from a DNS record such as <code>s1._domainkey.example.com</code>. You normally do not generate keys yourself; the platform gives you the record to publish. The part before <code>._domainkey</code> is the selector, which lets one domain hold keys for several sending services. DKIM survives forwarding better than SPF, so it is the more reliable check for DMARC.</p>
+    <h3>DMARC: the policy that ties them together</h3>
+    <p><strong>DMARC</strong> passes when either SPF or DKIM passes <strong>and aligns</strong> with the domain in the visible From address. Alignment is the detail people miss: if your platform signs DKIM as <code>sendgrid.net</code> instead of <code>example.com</code>, the signature can verify but DMARC will not pass. Setting up a custom authenticated sending domain in your platform fixes that. A DMARC record lives at the host <code>_dmarc</code> and uses tags such as <code>p=none</code> (monitor only), <code>p=quarantine</code> (treat failures as suspicious), <code>p=reject</code> (refuse failing mail), <code>rua=</code> (where aggregate reports are sent), and <code>pct=</code> (the percentage of mail covered while you ramp up).</p>
+
+    <h2>A safe rollout order</h2>
+    <p>Rushing straight to <code>p=reject</code> is the most common way people block their own invoices, password resets, and contact-form notifications. Use this sequence instead:</p>
+    <ol>
+      <li><strong>Inventory every sender.</strong> List each service that sends mail as your domain: marketing platform, transactional email, helpdesk, CRM, website forms, and your regular mailbox provider.</li>
+      <li><strong>Publish SPF.</strong> One record on the root domain with every sender included.</li>
+      <li><strong>Enable DKIM</strong> in every sending service, using your own domain.</li>
+      <li><strong>Publish DMARC at <code>p=none</code></strong> with a working <code>rua</code> address.</li>
+      <li><strong>Read reports for two to four weeks.</strong> Look for legitimate sources that fail, then fix them by adding SPF includes or turning on DKIM for that service.</li>
+      <li><strong>Move to <code>p=quarantine; pct=25</code>,</strong> then 50, then 100, watching for complaints about missing mail at each step.</li>
+      <li><strong>Move to <code>p=reject</code></strong> once reports show only unauthorized sources failing.</li>
+    </ol>
+
+    <h2>Worked example: rolling out DMARC for example.com</h2>
+    <p>Suppose you run <code>example.com</code>, send a newsletter through one email platform, and use a helpdesk that also sends as your domain. Start by publishing SPF with both services listed, enable DKIM for each service, and then generate this starter record with the tool above:</p>
+    <p><strong>Domain:</strong> example.com<br><strong>Policy:</strong> none<br><strong>Report address:</strong> dmarc-reports@example.com</p>
+    <pre class="code-block">Host:  _dmarc.example.com
+Type:  TXT
+Value: v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com</pre>
+    <p><strong>Expected result:</strong> after DNS propagates, a test message to Gmail shows <code>SPF: PASS</code>, <code>DKIM: PASS</code>, and <code>DMARC: PASS</code> under "Show original." Aggregate reports begin arriving once a day. After a few weeks, if reports show only your authorized services passing, change the record to <code>p=quarantine; pct=25</code>, wait, and eventually move to <code>p=reject</code>. If legitimate mail starts failing, return to <code>p=none</code> while you fix the sender.</p>
+
+    <h2>Common errors</h2>
+    <ul>
+      <li><strong>Record published at the wrong host.</strong> DMARC belongs on <code>_dmarc.yourdomain.com</code>, not the root and not <code>www</code>. A record on the root will be ignored.</li>
+      <li><strong>Missing semicolons or spaces in the tags.</strong> Use <code>v=DMARC1; p=none; rua=mailto:...</code> with a semicolon between each tag.</li>
+      <li><strong>Two SPF records.</strong> A second TXT record beginning <code>v=spf1</code> can break SPF entirely. Merge includes into one line.</li>
+      <li><strong>DKIM passes but DMARC fails.</strong> Usually a domain-alignment problem. Confirm the DKIM signing domain matches your From domain and use a custom sending domain in your platform.</li>
+      <li><strong>No reports arrive.</strong> Check that the <code>rua</code> mailbox exists and accepts mail, that the record is on <code>_dmarc</code>, and remember reports usually arrive daily, not immediately.</li>
+      <li><strong>Jumping to reject too early.</strong> Unlisted services such as a CRM, billing tool, or website form will start failing. Roll out from <code>p=none</code> and check reports first.</li>
+    </ul>
+
+    <h2>How to test your setup</h2>
+    <ul>
+      <li>Send a test message to a Gmail account, open it, choose <strong>Show original</strong>, and look for <code>SPF: PASS</code>, <code>DKIM: PASS</code>, and <code>DMARC: PASS</code>.</li>
+      <li>Look up the records with a DNS tool or the command line: <code>dig TXT example.com +short</code>, <code>dig TXT _dmarc.example.com +short</code>, and <code>dig CNAME s1._domainkey.example.com +short</code>.</li>
+      <li>Re-test after every DNS change, since records can take minutes to hours to propagate.</li>
+    </ul>
+    <p>For the full explanation and troubleshooting steps, read <a href="/blog/spf-dkim-dmarc-explained">SPF, DKIM and DMARC Explained</a>.</p>
+  </article>
+</main>
+<footer class="site-footer"><div class="wrap"><p><a href="/">Email Automation Blueprint</a> · <a href="/blog">Blog</a> · <a href="/about-us">About</a> · <a href="/privacy-policy">Privacy</a> · <a href="/contact">Contact</a></p><p class="small">Educational guidance only. Check your DNS provider's current instructions before publishing records.</p></div></footer>
+<script>
+(() => {
+  const form = document.getElementById('dmarc-form');
+  const domainInput = document.getElementById('domain');
+  const policyInput = document.getElementById('policy');
+  const ruaInput = document.getElementById('rua');
+  const pctInput = document.getElementById('pct');
+  const record = document.getElementById('record');
+  const dnsHost = document.getElementById('dns-host');
+  const status = document.getElementById('status');
+  const copyButton = document.getElementById('copy-record');
+  const copyStatus = document.getElementById('copy-status');
+  const validDomain = (value) => {
+    const domain = value.trim().replace(/\.$/, '');
+    if (domain.length > 253 || !domain.includes('.')) return false;
+    return domain.split('.').every((label) =>
+      label.length > 0 && label.length <= 63 &&
+      /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(label)
+    );
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const domain = domainInput.value.trim().replace(/\.$/, '');
+    const rua = ruaInput.value.trim();
+    const pct = Number(pctInput.value);
+    if (!validDomain(domain)) {
+      status.textContent = 'Enter a valid domain such as example.com.';
+      domainInput.focus();
+      return;
+    }
+    if (rua && !ruaInput.validity.valid) {
+      status.textContent = 'Enter a valid report email address or leave the field empty.';
+      ruaInput.focus();
+      return;
+    }
+    if (!Number.isInteger(pct) || pct < 0 || pct > 100) {
+      status.textContent = 'Enter a whole number from 0 through 100.';
+      pctInput.focus();
+      return;
+    }
+
+    const tags = ['v=DMARC1', `p=${policyInput.value}`];
+    if (rua) tags.push(`rua=mailto:${rua}`);
+    if (pct !== 100) tags.push(`pct=${pct}`);
+    record.textContent = tags.join('; ');
+    dnsHost.textContent = `Publish this TXT value at host: _dmarc.${domain}`;
+    status.textContent = 'Record generated. Review the policy and report destination before publishing.';
+    copyStatus.textContent = '';
+    copyButton.disabled = false;
+  });
+
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(record.textContent);
+      copyStatus.textContent = 'Record copied.';
+    } catch {
+      copyStatus.textContent = 'Copy was not available. Select and copy the record above.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

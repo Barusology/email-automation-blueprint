@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brevo Welcome Automation Demo: A Working 4-Step Sequence</title>
+<meta name="description" content="An illustrative Brevo welcome automation demo by BarusTUTOR: workflow screenshot, interactive simulator, build plan, and a live Brevo SMTP delivery test.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://emailpro.website/blog/brevo-welcome-automation-demo">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://emailpro.website/blog/brevo-welcome-automation-demo">
+<meta property="og:title" content="Brevo Welcome Automation Demo: A Working 4-Step Sequence">
+<meta property="og:description" content="An illustrative Brevo welcome automation demo by BarusTUTOR with a workflow screenshot, interactive simulator, build plan, and a live Brevo SMTP delivery test.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/site-docs.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Brevo Welcome Automation Demo: A Working 4-Step Sequence",
+  "description": "An illustrative Brevo welcome automation demo by BarusTUTOR with a workflow screenshot, interactive simulator, and step-by-step build plan.",
+  "author": { "@type": "Person", "name": "BarusTUTOR", "url": "https://emailpro.website/about-us#author" },
+  "publisher": { "@type": "Organization", "name": "Barusology Initiative", "url": "https://emailpro.website/" },
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "mainEntityOfPage": "https://emailpro.website/blog/brevo-welcome-automation-demo"
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-5817549134036094">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5817549134036094" crossorigin="anonymous"></script>
+<style>
+  .demo-badge{display:inline-flex;align-items:center;gap:8px;background:#FFF3D6;border:1px solid #D99A2B;color:#5B3506;font-weight:800;font-size:.76rem;letter-spacing:.05em;padding:7px 13px;border-radius:999px;margin:6px 0 14px}
+  .demo-figure{margin:28px 0;padding:14px;background:#fff;border:1px solid #E2DBC8;border-radius:16px;box-shadow:0 16px 40px rgba(7,27,47,.08)}
+  .demo-figure img{width:100%;height:auto;border-radius:10px;border:1px solid #E2DBC8}
+  .demo-figure figcaption{margin-top:12px;font-size:.86rem;line-height:1.55;color:#495566}
+  .sim{background:#fff;border:1px solid #E2DBC8;border-radius:16px;padding:clamp(18px,4vw,28px);margin:30px 0;box-shadow:0 16px 40px rgba(7,27,47,.06)}
+  .sim h2{margin-top:0}
+  .sim-controls{display:flex;flex-direction:column;gap:10px;padding:16px;background:#F7FAFB;border:1px solid #E1E8EC;border-radius:10px;margin:18px 0}
+  .sim-controls label{display:flex;align-items:flex-start;gap:9px;font-size:.95rem;cursor:pointer;max-width:none}
+  .sim-controls input{margin-top:4px;accent-color:#0B996E}
+  .sim-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+  .sim button{padding:11px 18px;border:0;border-radius:8px;background:#0B2A4A;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .sim button:hover{background:#155b78}
+  .sim button:disabled{opacity:.6;cursor:wait}
+  .sim-meta{font-size:.82rem;color:#5A6B78}
+  .sim-log{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+  .sim-log li{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:10px 12px;border:1px solid #E1E8EC;border-radius:8px;background:#fff;font-size:.92rem;max-width:none}
+  .sim-log .t{font-family:ui-monospace,Consolas,monospace;font-size:.76rem;color:#7A4B12;font-weight:700;padding-top:2px}
+  .sim-log strong{display:block;color:#0B2A4A}
+  .sim-log span.detail{display:block;color:#495566;margin-top:2px}
+  .sim-summary{margin-top:14px;padding:12px 14px;border-radius:8px;background:#EFF7F8;border:1px solid #B9DDE3;font-size:.92rem}
+  .sim-summary.stop{background:#FBF1EC;border-color:#EBC9BA}
+  .demo-table-wrap{overflow-x:auto;margin:20px 0}
+  .demo-table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+  .demo-table th,.demo-table td{border-bottom:1px solid #E2DBC8;padding:11px 12px;text-align:left;vertical-align:top}
+  .demo-table th{color:#0B2A4A;background:#F7FAFB}
+  .callout.demo{background:#FFF7E8;border-left:4px solid #E8A94A;padding:16px 18px;border-radius:6px;margin:22px 0}
+  .callout.demo p:last-child{margin-bottom:0}
+  .live-proof{background:#071B2F;color:#EAF6F8;border-radius:16px;padding:clamp(18px,4vw,28px);margin:30px 0}
+  .live-proof .mono{color:#7FE3EE}
+  .live-proof h2{color:#fff;margin-top:6px}
+  .live-proof p{color:#C9DEE3}
+  .live-proof code{background:rgba(127,227,238,.12);padding:2px 6px;border-radius:4px;color:#EAF6F8;overflow-wrap:anywhere;font:0.86em ui-monospace,Consolas,monospace}
+  .proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+  .proof-card{background:rgba(255,255,255,.05);border:1px solid rgba(127,227,238,.25);border-radius:10px;padding:14px}
+  .proof-card span{display:block;font-family:ui-monospace,Consolas,monospace;font-size:.68rem;letter-spacing:.08em;color:#7FE3EE;text-transform:uppercase}
+  .proof-card strong{display:block;margin-top:6px;font-size:.94rem;color:#fff;overflow-wrap:anywhere}
+  .proof-card em{display:block;margin-top:4px;font-size:.78rem;color:#9CC3CA;font-style:normal}
+  @media (prefers-reduced-motion:reduce){.sim *{transition:none!important}}
+  @media (max-width:520px){.sim-log li{grid-template-columns:1fr}.sim-log .t{padding-top:0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="mark">✉</span><span class="logo-text">The Email Automation Blueprint</span></a>
+    <div class="nav-links">
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/welcome-email-automation-guide">Free guide</a>
+      <a href="/welcome-email-automation-planner">Planner</a>
+      <a href="/welcome-email-automation-testing-checklist">Checklist</a>
+      <a href="/tools/dmarc-record-generator">DMARC tool</a>
+    </div>
+  </div>
+</nav>
+<main id="main-content" class="doc-body">
+  <article class="wrap-narrow" style="padding-top:64px;padding-bottom:64px">
+    <p class="mono">PROOF OF WORK · BREVO DEMO · LIVE SMTP TESTED · PUBLISHED DECEMBER 19, 2026</p>
+    <h1>Brevo Welcome Automation Demo: A Working 4-Step Sequence</h1>
+    <p class="byline">By <a href="/about-us#author"><strong>BarusTUTOR</strong></a> · Published <time datetime="2026-12-19">December 19, 2026</time> · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
+    <div class="demo-badge">DEMO · ILLUSTRATIVE PROOF OF WORK BY BARUSTUTOR</div>
+    <p class="hero-lede">This is a working, inspectable Brevo-style welcome automation demo: a rendered workflow screenshot, an interactive simulator that runs the logic in your browser, and the exact configuration I would use to rebuild it in Brevo. The workflow view is an illustrative render, while the Brevo SMTP relay connection is live and was verified with a real test message.</p>
+    <p>I built this so the workflow can be checked without logging in or buying anything. The screenshot below is an illustrative render created for this page, not a capture of a live Brevo automation builder. The simulator and the build notes are real code and real instructions you can test and follow, and the SMTP delivery test below is a real relay result.</p>
+
+    <figure class="demo-figure">
+      <img src="/assets/brevo-demo-workflow.svg" width="1200" height="940" alt="Demo screenshot by BarusTUTOR showing a Brevo-style welcome automation: contact added to a list, welcome email with checklist, wait one day, condition on link click, two branch emails, wait two days, and a final SPF tip email. Labeled as an illustrative demo, not a live Brevo account." loading="lazy">
+      <figcaption><strong>Figure 1 — Demo screenshot by BarusTUTOR.</strong> A Brevo-style welcome automation with a double opt-in trigger, a promise-delivering first email, one conditional branch, and exit rules. The image is rendered for this demo and is not a screenshot of a live Brevo account.</figcaption>
+    </figure>
+
+    <section class="live-proof" aria-labelledby="live-proof-title">
+      <p class="mono">LIVE PROOF · BREVO SMTP RELAY TEST</p>
+      <h2 id="live-proof-title">Live SMTP delivery test</h2>
+      <p>On December 19, 2026, a real test message was sent through Brevo's SMTP relay from this site's domain using the Brevo account's SMTP login. The relay authenticated with STARTTLS and accepted the message with no refused recipients. This confirms the SMTP relay path; it is not a claim of bulk sending or client results.</p>
+      <div class="proof-grid">
+        <div class="proof-card"><span>Relay</span><strong>smtp-relay.brevo.com:587</strong><em>STARTTLS · authentication succeeded</em></div>
+        <div class="proof-card"><span>Login</span><strong>Brevo SMTP login</strong><em>redacted; key not published</em></div>
+        <div class="proof-card"><span>From</span><strong>BarusTUTOR &lt;contact@emailpro.website&gt;</strong><em>sender accepted by relay</em></div>
+        <div class="proof-card"><span>Result</span><strong>Accepted · 0 refused</strong><em>2026-12-19 16:34:08 UTC</em></div>
+      </div>
+      <p><strong>Message-ID:</strong> <code>&lt;179769804884.19792.10075414000884945550@emailpro.website&gt;</code></p>
+      <p>The test was sent to the site owner's inbox; the address is omitted for privacy. The workflow screenshot above remains an illustrative render, not a screenshot of the Brevo automation builder. The receipt-style screenshot below records the actual relay acceptance.</p>
+    </section>
+
+    <figure class="demo-figure">
+      <a href="/assets/brevo-smtp-proof.png" target="_blank" rel="noopener">
+        <img src="/assets/brevo-smtp-proof.png" width="2400" height="1400" alt="Live Brevo SMTP delivery receipt screenshot by BarusTUTOR showing accepted by relay, 0 refused recipients, sent 2026-12-19 16:34:08 UTC from BarusTUTOR contact@emailpro.website, authentication 235 2.0.0 Authentication succeeded, and the message ID." loading="lazy">
+      </a>
+      <figcaption><strong>Figure 2 — Live SMTP delivery proof screenshot by BarusTUTOR.</strong> Generated from the actual Brevo relay acceptance on December 19, 2026; the recipient address and SMTP login are redacted. Click the image to open the full-size version. This is a receipt-style render of the real result, not a screenshot of the Brevo dashboard.</figcaption>
+    </figure>
+
+    <section class="sim" aria-labelledby="sim-title">
+      <p class="mono">INTERACTIVE PROOF OF WORK</p>
+      <h2 id="sim-title">Try the welcome workflow simulator</h2>
+      <p>Pick a branch, optionally simulate an unsubscribe after the first email, and run the workflow. Every event below is simulated locally in your browser; nothing is sent or stored.</p>
+      <div class="sim-controls">
+        <label><input type="radio" name="brevo-branch" value="yes" checked> Subscriber clicks the checklist link (YES branch)</label>
+        <label><input type="radio" name="brevo-branch" value="no"> Subscriber does not click the checklist link (NO branch)</label>
+        <label><input type="checkbox" id="brevo-unsub"> Subscriber unsubscribes after Email 1 (exit + suppress)</label>
+        <div class="sim-actions">
+          <button type="button" id="brevo-run">Run simulation</button>
+          <span class="sim-meta">Demo by BarusTUTOR · simulated data only</span>
+        </div>
+      </div>
+      <ol class="sim-log" id="brevo-log" aria-live="polite"></ol>
+      <div class="sim-summary" id="brevo-summary" role="status" aria-live="polite">Choose the options above and select “Run simulation.”</div>
+    </section>
+
+    <h2>What this demo shows</h2>
+    <ul>
+      <li><strong>A single trigger:</strong> a confirmed contact is added to the “Blueprint Readers” list. Double opt-in is required before marketing messages begin.</li>
+      <li><strong>A promise-delivering first email:</strong> the welcome message sends the checklist link the signup form promised, immediately.</li>
+      <li><strong>One useful branch:</strong> after one day, the workflow checks whether the contact clicked the checklist link and splits into a “how did setup go?” email or a reminder with the link.</li>
+      <li><strong>One follow-up:</strong> both branches rejoin, wait two days, and send a single SPF tip that leads to the full guide.</li>
+      <li><strong>Stop rules:</strong> unsubscribe, hard bounce, suppression, and a reply handoff stop later messages. The simulator lets you verify the unsubscribe path.</li>
+    </ul>
+
+    <h2>The workflow configuration</h2>
+    <div class="demo-table-wrap">
+      <table class="demo-table">
+        <thead><tr><th>Step</th><th>Demo setting</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Trigger</td><td>Contact added to list “Blueprint Readers” — double opt-in ON</td><td>The workflow starts only after the subscriber confirms the request.</td></tr>
+          <tr><td>Email 1</td><td>Send immediately — “Welcome — your checklist is here” — From: BarusTUTOR</td><td>Delivers exactly what the form promised and sets the expectation for the next email.</td></tr>
+          <tr><td>Wait</td><td>1 day</td><td>Gives the reader time to open and use the checklist before the next message.</td></tr>
+          <tr><td>Condition</td><td>Clicked the checklist link? YES / NO</td><td>Makes the follow-up relevant to what the reader actually did.</td></tr>
+          <tr><td>Email 2 (YES)</td><td>“How did setup go?” — offers the DMARC tool</td><td>Continues the path for engaged readers without repeating the download.</td></tr>
+          <tr><td>Email 2 (NO)</td><td>“Your checklist link” — resends the download link</td><td>Helps readers who missed or did not click the first email.</td></tr>
+          <tr><td>Wait + Email 3</td><td>Wait 2 days, then “One more tip: SPF lookups”</td><td>One final useful tip, then the sequence ends.</td></tr>
+          <tr><td>Exit rules</td><td>Unsubscribe, hard bounce, spam complaint, suppression, or reply handoff</td><td>Stops messages when they are unwanted, invalid, or better handled by a person.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How to rebuild this in Brevo</h2>
+    <p>Brevo changes its interface over time, so verify the current menu names and availability of each condition in your account. The logic below is the part that stays the same.</p>
+    <ol>
+      <li><strong>Create the list and the form.</strong> Make a list such as “Blueprint Readers,” enable double opt-in on the signup form, and confirm the confirmation email is sent from your own domain.</li>
+      <li><strong>Authenticate the sending domain.</strong> Add your sending domain in Brevo and publish the SPF and DKIM records it gives you. Publish a monitor-only DMARC record and raise it only after checking reports. The <a href="/blog/spf-dkim-dmarc-explained">SPF, DKIM and DMARC guide</a> walks through the records.</li>
+      <li><strong>Create the automation.</strong> Open Automations, create a new workflow, and choose the trigger for a contact being added to a list. Select “Blueprint Readers” and choose the confirmed-subscription option if your account offers one.</li>
+      <li><strong>Add the first email.</strong> Add a “Send an email” step immediately after the trigger. Write the welcome message, include the promised checklist link, and set the sender name to a recognizable identity such as BarusTUTOR with a monitored reply address.</li>
+      <li><strong>Add the one-day wait.</strong> Add a wait step set to one day. Check the account time zone and send-window settings so the message arrives when you expect.</li>
+      <li><strong>Add the condition.</strong> Add a condition that checks whether the contact clicked the checklist link in the first email. If your plan or interface does not expose a specific-link click condition, use the closest available email-activity condition and document the difference.</li>
+      <li><strong>Add both branch emails.</strong> On the YES path, send the “How did setup go?” message with the DMARC tool link. On the NO path, resend the checklist link. Keep each message focused on one action.</li>
+      <li><strong>Rejoin and finish.</strong> Merge the branches into a two-day wait, then send the SPF tip email. Add exit rules for unsubscribe, hard bounce, complaint, and reply handoff, and end the workflow.</li>
+      <li><strong>Test with controlled contacts.</strong> Use a test list and fresh inboxes. Check confirmed entry, unconfirmed entry, duplicate signup, each branch, shortened delays, unsubscribe, and link targets before activating. The <a href="/welcome-email-automation-testing-checklist">testing checklist</a> lists the cases.</li>
+    </ol>
+
+    <h2>What the demo checks</h2>
+    <div class="demo-table-wrap">
+      <table class="demo-table">
+        <thead><tr><th>Scenario</th><th>Expected behavior</th><th>Demo result</th></tr></thead>
+        <tbody>
+          <tr><td>Confirmed subscriber, clicks link</td><td>3 emails over 3 days; YES branch after the wait.</td><td>Simulated pass</td></tr>
+          <tr><td>Confirmed subscriber, no click</td><td>3 emails over 3 days; NO branch resends the checklist.</td><td>Simulated pass</td></tr>
+          <tr><td>Unsubscribe after Email 1</td><td>Email 1 sends; later messages are suppressed and the workflow stops.</td><td>Simulated pass</td></tr>
+          <tr><td>Unconfirmed signup</td><td>No marketing email is sent before confirmation.</td><td>Rule enforced by the double opt-in trigger</td></tr>
+          <tr><td>Duplicate signup</td><td>Sequence does not send duplicate copies unless re-entry is intentionally configured.</td><td>Verify in the live platform during build</td></tr>
+          <tr><td>Link targets</td><td>Checklist link and DMARC tool link open the intended pages.</td><td>Links point to the site's live pages</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Proof notes and limits</h2>
+    <div class="callout demo">
+      <p><strong>Honest scope:</strong> the workflow screenshot and simulator are illustrative front-end work, and no live contact list or automation workflow was run. The Brevo SMTP relay path was tested live on December 19, 2026: Brevo authenticated the SMTP login and accepted one real test message from <code>contact@emailpro.website</code>, as recorded in the live proof section above. The demo does not claim client results, bulk delivery, or inbox placement.</p>
+      <p>To turn this into a full automation-builder proof, build the workflow in Brevo with a controlled test contact, capture the real automation view and the received message, then replace Figure 1 with that screenshot and update the “last updated” date. Keep the demo label only if the workflow data remains simulated.</p>
+    </div>
+
+    <h2>Where to go next</h2>
+    <p>Plan your own sequence with the <a href="/welcome-email-automation-planner">free workflow planner</a>, run the <a href="/welcome-email-automation-testing-checklist">testing checklist</a> before launch, and read <a href="/blog/spf-dkim-dmarc-explained">SPF, DKIM and DMARC Explained</a> so the sending domain is ready first. Browse the other <a href="/blog">practical guides</a> for more.</p>
+    <p class="note">Demo by <a href="/about-us#author">BarusTUTOR</a> · Publisher: <a href="/about-us">Barusology Initiative</a> · Educational demonstration only.</p>
+  </article>
+</main>
+<footer class="site-footer"><div class="wrap"><p><a href="/">Email Automation Blueprint</a> · <a href="/blog">Blog</a> · <a href="/welcome-email-automation-guide">Free guide</a> · <a href="/welcome-email-automation-planner">Planner</a> · <a href="/welcome-email-automation-testing-checklist">Checklist</a> · <a href="/tools/dmarc-record-generator">DMARC tool</a></p><p class="small">© 2026 Barusology Initiative. Educational guidance only.</p></div></footer>
+<script>
+(() => {
+  const runBtn = document.getElementById('brevo-run');
+  const log = document.getElementById('brevo-log');
+  const summary = document.getElementById('brevo-summary');
+  const unsub = document.getElementById('brevo-unsub');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+
+  function clearTimers() {
+    timers.forEach((t) => clearTimeout(t));
+    timers = [];
+  }
+
+  function branchChoice() {
+    return document.querySelector('input[name="brevo-branch"]:checked').value;
+  }
+
+  function addEvent(time, title, detail) {
+    const li = document.createElement('li');
+    const t = document.createElement('span');
+    t.className = 't';
+    t.textContent = time;
+    const body = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = title;
+    const span = document.createElement('span');
+    span.className = 'detail';
+    span.textContent = detail;
+    body.appendChild(strong);
+    body.appendChild(span);
+    li.appendChild(t);
+    li.appendChild(body);
+    log.appendChild(li);
+  }
+
+  function buildEvents() {
+    const branch = branchChoice();
+    const stopping = unsub.checked;
+    const events = [
+      ['00:00', 'Contact confirmed', 'A simulated test contact confirms the double opt-in email and enters the “Blueprint Readers” list.'],
+      ['00:00', 'Email 1 sent', '“Welcome — your checklist is here” delivers the promised download link. From: BarusTUTOR.'],
+    ];
+    if (stopping) {
+      events.push(['00:01', 'Unsubscribed', 'The contact opts out after Email 1. The workflow exits and later messages are suppressed.']);
+      return { events, stopping: true, branch };
+    }
+    events.push(['+1 day', 'Wait complete', 'The one-day delay ends and the condition is evaluated.']);
+    if (branch === 'yes') {
+      events.push(['+1 day', 'Condition: clicked link? YES', 'The contact clicked the checklist link in Email 1.']);
+      events.push(['+1 day', 'Email 2 sent (YES branch)', '“How did setup go?” offers the DMARC tool with one clear next step.']);
+    } else {
+      events.push(['+1 day', 'Condition: clicked link? NO', 'No click was recorded on the checklist link in Email 1.']);
+      events.push(['+1 day', 'Email 2 sent (NO branch)', '“Your checklist link” resends the download link.']);
+    }
+    events.push(['+3 days', 'Wait complete', 'The two-day delay ends; both branches rejoin the main path.']);
+    events.push(['+3 days', 'Email 3 sent', '“One more tip: SPF lookups” sends the final useful tip, then the workflow ends.']);
+    return { events, stopping: false, branch };
+  }
+
+  runBtn.addEventListener('click', () => {
+    clearTimers();
+    log.textContent = '';
+    summary.className = 'sim-summary';
+    summary.textContent = 'Running simulated workflow…';
+    const { events, stopping, branch } = buildEvents();
+    const delay = reduced ? 0 : 380;
+    runBtn.disabled = true;
+    events.forEach((event, index) => {
+      const fire = () => {
+        addEvent(event[0], event[1], event[2]);
+        if (index === events.length - 1) {
+          runBtn.disabled = false;
+          if (stopping) {
+            summary.className = 'sim-summary stop';
+            summary.textContent = 'Simulation stopped at unsubscribe: 1 email sent, later messages suppressed. No live email was sent.';
+          } else {
+            summary.textContent = 'Simulation complete: 3 emails sent over 3 days on the ' + (branch === 'yes' ? 'YES (clicked)' : 'NO (no click)') + ' branch. No live email was sent.';
+          }
+        }
+      };
+      if (delay === 0) fire();
+      else timers.push(setTimeout(fire, delay * (index + 1)));
+    });
+  });
+})();
+</script>
+</body>
+</html>

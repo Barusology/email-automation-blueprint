@@ -4,6 +4,13 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/ads.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
       "source": "/47ed82d51f24434b855e1fcf5979a0f1.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
@@ -24,13 +31,6 @@
       ]
     },
     {
-      "source": "/ads.txt",
-      "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
-      ]
-    },
-    {
       "source": "/sitemap.xml",
       "headers": [
         { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
@@ -40,43 +40,19 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.emailpro.website" }],
+      "destination": "https://emailpro.website/:path*",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/about-us",
       "permanent": true
     },
     {
-      "source": "/free-guide",
-      "destination": "/welcome-email-automation-guide",
-      "permanent": true
-    },
-    {
-      "source": "/free-planner",
-      "destination": "/welcome-email-automation-planner",
-      "permanent": true
-    },
-    {
-      "source": "/testing-checklist",
-      "destination": "/welcome-email-automation-testing-checklist",
-      "permanent": true
-    },
-    {
-      "source": "/blog/what-is-a-chatbot-and-how-to-use-one.html",
-      "destination": "/blog/what-is-email-automation",
-      "permanent": true
-    },
-    {
-      "source": "/blog/what-is-a-chatbot-and-how-to-use-one",
-      "destination": "/blog/what-is-email-automation",
-      "permanent": true
-    },
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/index.html/",
-      "destination": "/",
+      "source": "/about/",
+      "destination": "/about-us",
       "permanent": true
     },
     {
@@ -90,12 +66,92 @@
       "permanent": true
     },
     {
+      "source": "/about-us.html",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/about-us.html/",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/free-guide",
+      "destination": "/welcome-email-automation-guide",
+      "permanent": true
+    },
+    {
+      "source": "/free-guide/",
+      "destination": "/welcome-email-automation-guide",
+      "permanent": true
+    },
+    {
+      "source": "/free-planner",
+      "destination": "/welcome-email-automation-planner",
+      "permanent": true
+    },
+    {
+      "source": "/free-planner/",
+      "destination": "/welcome-email-automation-planner",
+      "permanent": true
+    },
+    {
+      "source": "/testing-checklist",
+      "destination": "/welcome-email-automation-testing-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/testing-checklist/",
+      "destination": "/welcome-email-automation-testing-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/disclaimer.html",
+      "destination": "/disclaimer",
+      "permanent": true
+    },
+    {
+      "source": "/disclaimer.html/",
+      "destination": "/disclaimer",
+      "permanent": true
+    },
+    {
       "source": "/privacy.html",
       "destination": "/privacy-policy",
       "permanent": true
     },
     {
       "source": "/privacy.html/",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html/",
       "destination": "/privacy-policy",
       "permanent": true
     },
@@ -110,18 +166,8 @@
       "permanent": true
     },
     {
-      "source": "/about-us.html/",
-      "destination": "/about-us",
-      "permanent": true
-    },
-    {
-      "source": "/contact.html/",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
-      "source": "/privacy-policy.html/",
-      "destination": "/privacy-policy",
+      "source": "/terms-of-service.html",
+      "destination": "/terms-of-service",
       "permanent": true
     },
     {
@@ -130,8 +176,8 @@
       "permanent": true
     },
     {
-      "source": "/disclaimer.html/",
-      "destination": "/disclaimer",
+      "source": "/welcome-email-automation-guide.html",
+      "destination": "/welcome-email-automation-guide",
       "permanent": true
     },
     {
@@ -140,13 +186,123 @@
       "permanent": true
     },
     {
+      "source": "/welcome-email-automation-planner.html",
+      "destination": "/welcome-email-automation-planner",
+      "permanent": true
+    },
+    {
       "source": "/welcome-email-automation-planner.html/",
       "destination": "/welcome-email-automation-planner",
       "permanent": true
     },
     {
+      "source": "/welcome-email-automation-testing-checklist.html",
+      "destination": "/welcome-email-automation-testing-checklist",
+      "permanent": true
+    },
+    {
       "source": "/welcome-email-automation-testing-checklist.html/",
       "destination": "/welcome-email-automation-testing-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dmarc-record-generator.html",
+      "destination": "/tools/dmarc-record-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dmarc-record-generator.html/",
+      "destination": "/tools/dmarc-record-generator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/spf-dkim-dmarc-explained.html",
+      "destination": "/blog/spf-dkim-dmarc-explained",
+      "permanent": true
+    },
+    {
+      "source": "/blog/spf-dkim-dmarc-explained.html/",
+      "destination": "/blog/spf-dkim-dmarc-explained",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brevo-welcome-automation-demo.html",
+      "destination": "/blog/brevo-welcome-automation-demo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brevo-welcome-automation-demo.html/",
+      "destination": "/blog/brevo-welcome-automation-demo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-email-automation.html",
+      "destination": "/blog/what-is-email-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-email-automation.html/",
+      "destination": "/blog/what-is-email-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/drip-email-automation.html",
+      "destination": "/blog/drip-email-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/drip-email-automation.html/",
+      "destination": "/blog/drip-email-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/abandoned-cart-email-automation.html",
+      "destination": "/blog/abandoned-cart-email-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/abandoned-cart-email-automation.html/",
+      "destination": "/blog/abandoned-cart-email-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/email-automation-best-practices.html",
+      "destination": "/blog/email-automation-best-practices",
+      "permanent": true
+    },
+    {
+      "source": "/blog/email-automation-best-practices.html/",
+      "destination": "/blog/email-automation-best-practices",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mailchimp-alternatives.html",
+      "destination": "/blog/mailchimp-alternatives",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mailchimp-alternatives.html/",
+      "destination": "/blog/mailchimp-alternatives",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-a-chatbot-and-how-to-use-one.html",
+      "destination": "/blog/what-is-email-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-a-chatbot-and-how-to-use-one",
+      "destination": "/blog/what-is-email-automation",
       "permanent": true
     }
   ]

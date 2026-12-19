@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="title description">
+  <title id="title">The Email Automation Blueprint guide cover</title>
+  <desc id="description">Navy guide cover with a cyan email workflow diagram and the title The Email Automation Blueprint.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2A4A"/>
+      <stop offset="1" stop-color="#071B2F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7FE3EE"/>
+      <stop offset="1" stop-color="#3FAE84"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#background)"/>
+  <path d="M0 1180 1200 820v680H0z" fill="#0D3456" opacity=".72"/>
+  <g fill="none" stroke="#7FE3EE" stroke-opacity=".18" stroke-width="2">
+    <path d="M0 220h1200M0 340h1200M0 460h1200M0 580h1200M0 700h1200M0 820h1200M0 940h1200"/>
+    <path d="M120 0v1100M240 0v1100M360 0v1100M480 0v1100M600 0v1100M720 0v1100M840 0v1100M960 0v1100M1080 0v1100"/>
+  </g>
+  <rect x="96" y="92" width="1008" height="1316" rx="28" fill="none" stroke="#7FE3EE" stroke-opacity=".45" stroke-width="3"/>
+  <text x="144" y="190" fill="#7FE3EE" font-family="Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="7">PRACTICAL FIELD GUIDE</text>
+  <text x="144" y="330" fill="#F3EFE4" font-family="Arial, sans-serif" font-size="86" font-weight="700">THE EMAIL</text>
+  <text x="144" y="430" fill="#F3EFE4" font-family="Arial, sans-serif" font-size="86" font-weight="700">AUTOMATION</text>
+  <text x="144" y="530" fill="#F3EFE4" font-family="Arial, sans-serif" font-size="86" font-weight="700">BLUEPRINT</text>
+  <text x="148" y="592" fill="#BDD6D8" font-family="Arial, sans-serif" font-size="30">A step-by-step system for building useful email workflows</text>
+  <g transform="translate(150 730)">
+    <rect x="0" y="0" width="900" height="340" rx="24" fill="#071B2F" stroke="#7FE3EE" stroke-opacity=".42" stroke-width="3"/>
+    <rect x="64" y="112" width="200" height="116" rx="16" fill="#103A5D" stroke="#7FE3EE" stroke-width="4"/>
+    <path d="m78 132 86 64 86-64" fill="none" stroke="#7FE3EE" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M276 170h116m-24-24 24 24-24 24" fill="none" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="418" y="112" width="190" height="116" rx="16" fill="#103A5D" stroke="#E8A94A" stroke-width="4"/>
+    <circle cx="513" cy="170" r="27" fill="none" stroke="#E8A94A" stroke-width="7"/>
+    <path d="M513 151v21l16 10" fill="none" stroke="#E8A94A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M620 170h96m-24-24 24 24-24 24" fill="none" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="742" y="112" width="110" height="116" rx="16" fill="#103A5D" stroke="#3FAE84" stroke-width="4"/>
+    <path d="m767 171 19 19 42-48" fill="none" stroke="#7FE3EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="164" y="280" fill="#BDD6D8" font-family="Arial, sans-serif" font-size="23" text-anchor="middle">WELCOME</text>
+    <text x="513" y="280" fill="#BDD6D8" font-family="Arial, sans-serif" font-size="23" text-anchor="middle">TIMING</text>
+    <text x="797" y="280" fill="#BDD6D8" font-family="Arial, sans-serif" font-size="23" text-anchor="middle">DELIVER</text>
+  </g>
+  <rect x="144" y="1170" width="350" height="74" rx="37" fill="url(#accent)"/>
+  <text x="319" y="1218" fill="#071B2F" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle">PDF + EDITABLE TEMPLATES</text>
+  <text x="144" y="1320" fill="#BDD6D8" font-family="Arial, sans-serif" font-size="25">Welcome sequences · DNS setup · Cart recovery · Client systems</text>
+</svg>

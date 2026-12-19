@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940" role="img" aria-labelledby="title description">
+  <title id="title">Brevo welcome automation demo screenshot by BarusTUTOR</title>
+  <desc id="description">Illustrative demo of a Brevo-style welcome automation: contact added to a list, welcome email, wait one day, condition on link click, branch emails, wait two days, and a final tip email. Labeled as an illustrative demo, not a live Brevo account.</desc>
+  <defs>
+    <clipPath id="win">
+      <rect x="32" y="32" width="1136" height="876" rx="16"/>
+    </clipPath>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#EDF1F4" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0B2A4A" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9FB0BC"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="940" fill="#E9EEF2"/>
+  <rect x="32" y="32" width="1136" height="876" rx="16" fill="#FFFFFF" stroke="#D5DEE5" stroke-width="1.5"/>
+
+  <g clip-path="url(#win)">
+    <!-- top bar -->
+    <rect x="32" y="32" width="1136" height="58" fill="#0B2A4A"/>
+    <circle cx="66" cy="62" r="7" fill="#0B996E"/>
+    <text x="82" y="69" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">brevo</text>
+    <text x="156" y="67" fill="#B9D3D8" font-family="Arial, Helvetica, sans-serif" font-size="13">/ Automations / Welcome sequence</text>
+    <rect x="764" y="48" width="228" height="26" rx="13" fill="#E8A94A"/>
+    <text x="878" y="65" fill="#071B2F" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.4">DEMO · ILLUSTRATIVE WORKFLOW</text>
+    <text x="1144" y="67" fill="#EAF6F8" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="end">Built by BarusTUTOR</text>
+
+    <!-- sidebar -->
+    <rect x="32" y="90" width="210" height="784" fill="#F7FAFB"/>
+    <line x1="242" y1="90" x2="242" y2="874" stroke="#E1E8EC" stroke-width="1.5"/>
+    <text x="56" y="126" fill="#7B8A96" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">AUTOMATIONS</text>
+
+    <rect x="44" y="140" width="186" height="38" rx="8" fill="#E7F5EF" stroke="#B7E2D2"/>
+    <circle cx="62" cy="159" r="4" fill="#0B996E"/>
+    <text x="76" y="164" fill="#0B6B4D" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Welcome sequence</text>
+    <circle cx="62" cy="197" r="4" fill="#B8C5CE"/>
+    <text x="76" y="202" fill="#4E5F6C" font-family="Arial, Helvetica, sans-serif" font-size="13">Cart recovery</text>
+    <circle cx="62" cy="229" r="4" fill="#B8C5CE"/>
+    <text x="76" y="234" fill="#4E5F6C" font-family="Arial, Helvetica, sans-serif" font-size="13">Re-engagement</text>
+
+    <line x1="56" y1="258" x2="218" y2="258" stroke="#E1E8EC"/>
+    <circle cx="62" cy="291" r="4" fill="#B8C5CE"/>
+    <text x="76" y="296" fill="#4E5F6C" font-family="Arial, Helvetica, sans-serif" font-size="13">Contacts</text>
+    <circle cx="62" cy="323" r="4" fill="#B8C5CE"/>
+    <text x="76" y="328" fill="#4E5F6C" font-family="Arial, Helvetica, sans-serif" font-size="13">Lists</text>
+    <circle cx="62" cy="355" r="4" fill="#B8C5CE"/>
+    <text x="76" y="360" fill="#4E5F6C" font-family="Arial, Helvetica, sans-serif" font-size="13">Reports</text>
+
+    <rect x="52" y="806" width="170" height="46" rx="8" fill="#FFFFFF" stroke="#E1E8EC"/>
+    <text x="66" y="826" fill="#0B2A4A" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">Demo workspace</text>
+    <text x="66" y="842" fill="#7B8A96" font-family="Arial, Helvetica, sans-serif" font-size="10.5">Illustrative data only</text>
+
+    <!-- canvas -->
+    <rect x="243" y="91" width="924" height="782" fill="url(#grid)"/>
+
+    <!-- connectors -->
+    <line x1="705" y1="204" x2="705" y2="242" stroke="#9FB0BC" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="705" y1="344" x2="705" y2="372" stroke="#9FB0BC" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="705" y1="424" x2="705" y2="450" stroke="#9FB0BC" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="705" y1="542" x2="705" y2="566" stroke="#9FB0BC" stroke-width="2"/>
+    <line x1="430" y1="566" x2="980" y2="566" stroke="#9FB0BC" stroke-width="2"/>
+    <line x1="430" y1="566" x2="430" y2="592" stroke="#9FB0BC" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="980" y1="566" x2="980" y2="592" stroke="#9FB0BC" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="430" y1="700" x2="430" y2="720" stroke="#9FB0BC" stroke-width="2"/>
+    <line x1="980" y1="700" x2="980" y2="720" stroke="#9FB0BC" stroke-width="2"/>
+    <line x1="430" y1="720" x2="980" y2="720" stroke="#9FB0BC" stroke-width="2"/>
+    <line x1="705" y1="720" x2="705" y2="736" stroke="#9FB0BC" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="705" y1="784" x2="705" y2="796" stroke="#9FB0BC" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- branch pills -->
+    <rect x="392" y="556" width="42" height="20" rx="10" fill="#FEE2E2" stroke="#FCA5A5"/>
+    <text x="413" y="570" fill="#991B1B" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">NO</text>
+    <rect x="1000" y="556" width="42" height="20" rx="10" fill="#DCFCE7" stroke="#86EFAC"/>
+    <text x="1021" y="570" fill="#166534" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">YES</text>
+
+    <!-- trigger card -->
+    <g filter="url(#shadow)">
+      <rect x="535" y="118" width="340" height="86" rx="10" fill="#FFFFFF" stroke="#D5DEE5"/>
+      <rect x="535" y="118" width="6" height="86" rx="3" fill="#0B996E"/>
+    </g>
+    <text x="559" y="142" fill="#0B996E" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">TRIGGER</text>
+    <text x="559" y="166" fill="#16232E" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Contact added to a list</text>
+    <text x="559" y="187" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">List: Blueprint Readers · Double opt-in: ON</text>
+
+    <!-- email 1 -->
+    <g filter="url(#shadow)">
+      <rect x="535" y="244" width="340" height="100" rx="10" fill="#FFFFFF" stroke="#D5DEE5"/>
+      <rect x="535" y="244" width="6" height="100" rx="3" fill="#1565C0"/>
+    </g>
+    <text x="559" y="268" fill="#1565C0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">SEND EMAIL</text>
+    <rect x="792" y="256" width="66" height="20" rx="10" fill="#EAF2FB"/>
+    <text x="825" y="270" fill="#1565C0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">IMMEDIATE</text>
+    <text x="559" y="292" fill="#16232E" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Welcome — your checklist is here</text>
+    <text x="559" y="313" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">From: BarusTUTOR · Subject: Your setup checklist</text>
+    <text x="559" y="331" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Delivers the download link the form promised</text>
+
+    <!-- wait 1 day -->
+    <rect x="635" y="374" width="140" height="50" rx="25" fill="#FFF7E8" stroke="#E8A94A" stroke-width="1.5"/>
+    <text x="705" y="394" fill="#B26E12" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">WAIT</text>
+    <text x="705" y="413" fill="#7A4B12" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">1 day</text>
+
+    <!-- condition -->
+    <g filter="url(#shadow)">
+      <rect x="535" y="452" width="340" height="90" rx="10" fill="#FFFFFF" stroke="#D5DEE5"/>
+      <rect x="535" y="452" width="6" height="90" rx="3" fill="#6B4FA3"/>
+    </g>
+    <text x="559" y="476" fill="#6B4FA3" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">CONDITION</text>
+    <text x="559" y="500" fill="#16232E" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Clicked the checklist link?</text>
+    <text x="559" y="521" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Yes and No paths continue on separate branches</text>
+
+    <!-- branch: no -->
+    <g filter="url(#shadow)">
+      <rect x="290" y="594" width="280" height="106" rx="10" fill="#FFFFFF" stroke="#D5DEE5"/>
+      <rect x="290" y="594" width="6" height="106" rx="3" fill="#64748B"/>
+    </g>
+    <text x="314" y="618" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">NO · SEND EMAIL</text>
+    <text x="314" y="642" fill="#16232E" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Your checklist link</text>
+    <text x="314" y="663" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Resend the download link</text>
+    <text x="314" y="681" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">1 day after signup</text>
+
+    <!-- branch: yes -->
+    <g filter="url(#shadow)">
+      <rect x="840" y="594" width="280" height="106" rx="10" fill="#FFFFFF" stroke="#D5DEE5"/>
+      <rect x="840" y="594" width="6" height="106" rx="3" fill="#0B996E"/>
+    </g>
+    <text x="864" y="618" fill="#0B996E" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">YES · SEND EMAIL</text>
+    <text x="864" y="642" fill="#16232E" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">How did setup go?</text>
+    <text x="864" y="663" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Offer the DMARC tool</text>
+    <text x="864" y="681" fill="#5A6B78" font-family="Arial, Helvetica, sans-serif" font-size="11.5">1 day after signup</text>
+
+    <!-- wait 2 days -->
+    <rect x="625" y="738" width="160" height="46" rx="23" fill="#FFF7E8" stroke="#E8A94A" stroke-width="1.5"/>
+    <text x="705" y="756" fill="#B26E12" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">WAIT</text>
+    <text x="705" y="774" fill="#7A4B12" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">2 days</text>
+
+    <!-- email 3 -->
+    <g filter="url(#shadow)">
+      <rect x="535" y="798" width="340" height="62" rx="10" fill="#FFFFFF" stroke="#D5DEE5"/>
+      <rect x="535" y="798" width="6" height="62" rx="3" fill="#1565C0"/>
+    </g>
+    <text x="559" y="820" fill="#1565C0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">SEND EMAIL</text>
+    <text x="559" y="842" fill="#16232E" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">One more tip: SPF lookups</text>
+
+    <!-- footer strip -->
+    <rect x="32" y="874" width="1136" height="34" fill="#071B2F"/>
+    <text x="56" y="896" fill="#EAF6F8" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Demo screenshot by BarusTUTOR</text>
+    <text x="600" y="896" fill="#9CC3CA" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle">Illustrative workflow · live SMTP test in article</text>
+    <text x="1144" y="896" fill="#7FE3EE" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end">emailpro.website/blog/brevo-welcome-automation-demo</text>
+  </g>
+</svg>

@@ -53,24 +53,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "inLanguage": "en"
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Do I need any technical or marketing experience?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The guide assumes you have never built an automation before. Every step is a do-this instruction with a screenshot-level walkthrough." }
-        },
-        {
-          "@type": "Question",
-          "name": "Which email platform do I need?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Any of Mailchimp, Kit, ActiveCampaign, Brevo, Klaviyo, or HubSpot. Every workflow is built using trigger-and-delay logic that works across all of them." }
-        },
-        {
-          "@type": "Question",
-          "name": "What format is the guide in?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You get a 32-page PDF plus an editable Word file so you can adapt the templates, worksheets, and SOPs with your own branding." }
+      "@type": "Product",
+      "@id": "https://emailpro.website/#product",
+      "name": "The Email Automation Blueprint",
+      "image": "https://emailpro.website/assets/email-automation-blueprint-cover.svg",
+      "description": "A 32-page step-by-step PDF guide and editable Word templates for building welcome email sequences, setting up DNS authentication, recovering abandoned carts, and finding clients.",
+      "brand": {
+        "@type": "Brand",
+        "name": "The Email Automation Blueprint"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://emailpro.website/",
+        "priceCurrency": "USD",
+        "price": "5.00",
+        "availability": "https://schema.org/InStock",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30
         }
-      ]
+      }
     }
   ]
 }
@@ -394,7 +398,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .logo-text{display:none;}
   }
 </style>
-  <script>(function(s){s.dataset.zone='12339044',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -410,6 +414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="welcome-email-automation-testing-checklist" class="btn-ghost">Testing checklist</a>
     <a href="/blog" class="btn-ghost">Blog</a>
     <a href="about-us" class="btn-ghost">About</a>
+    <a href="/tools/dmarc-record-generator" class="btn-ghost">DMARC tool</a>
     <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="navbtn">Get the Blueprint →</a>
   </div>
 </nav>
@@ -485,6 +490,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="stat"><div class="num">03</div><div class="lbl">Measure delivery, engagement, and unsubscribes, then improve one thing at a time.</div></div>
     </div>
     <p class="microcopy" style="margin-top:18px;color:var(--ink-soft);">Want the complete setup checklist and a sample sequence? <a href="welcome-email-automation-guide">Read the free welcome email automation guide</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== LATEST GUIDES ===================== -->
+<section class="paper section tight" id="guides">
+  <div class="wrap">
+    <div class="kicker">FREE GUIDES</div>
+    <h2 class="section-title">Read the guides before you buy anything.</h2>
+    <p class="lede">Plain-English articles on email authentication, welcome sequences, cart recovery, and testing. No purchase required.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="tag">EMAIL AUTHENTICATION</div>
+        <h3><a href="/blog/spf-dkim-dmarc-explained">SPF, DKIM and DMARC Explained</a></h3>
+        <p>What each record does, how to publish it, and how to roll out DMARC safely.</p>
+      </div>
+      <div class="card">
+        <div class="tag">PROOF OF WORK · BREVO</div>
+        <h3><a href="/blog/brevo-welcome-automation-demo">Brevo Welcome Automation Demo</a></h3>
+        <p>A workflow screenshot, interactive simulator, and live Brevo SMTP delivery test.</p>
+      </div>
+      <div class="card">
+        <div class="tag">SEQUENCES</div>
+        <h3><a href="/blog/drip-email-automation">Build Your First Drip Sequence</a></h3>
+        <p>Map a five-message sequence, choose timing, and define stop conditions.</p>
+      </div>
+      <div class="card">
+        <div class="tag">TESTING</div>
+        <h3><a href="/blog/email-automation-best-practices">Email Automation Best Practices</a></h3>
+        <p>Permission, segmentation, frequency, deliverability, and quality checks.</p>
+      </div>
+    </div>
+    <p class="microcopy" style="margin-top:18px;color:var(--ink-soft);"><a href="/blog">Browse all guides →</a></p>
   </div>
 </section>
 
@@ -616,15 +653,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ===================== GUARANTEE ===================== -->
-<section class="paper section tight">
-  <div class="wrap-narrow" style="text-align:center;">
-    <div class="stamp" style="transform:rotate(-3deg);">30-DAY GUARANTEE</div>
-    <h2 class="section-title" style="margin:20px auto 0;">Work through it. If it's not for you, ask for your money back.</h2>
-    <p class="lede" style="margin:14px auto 0;">Go through the projects, build the workflows, try the outreach template. If you don't feel it was worth it within 30 days, email us and we'll refund you — no forms, no hoops.</p>
-  </div>
-</section>
-
 <!-- ===================== FAQ ===================== -->
 <section class="paper section" id="faq">
   <div class="wrap-narrow">
@@ -660,9 +688,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="blueprint final-cta">
   <div class="tickmarks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
   <div class="wrap">
-    <h2>Build your email automation skills with a practical project.</h2>
-    <p>Start with the free guide or explore the full set of guided projects and editable materials.</p>
-    <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="btn-primary">Get the Blueprint — $5</a>
+    <h2>Start with the free guide, then decide what you need.</h2>
+    <p>Read the welcome automation guide and the blog, or get the full Blueprint with every project, worksheet, and template.</p>
+    <a href="welcome-email-automation-guide" class="btn-primary">Read the free guide</a>
+    <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="btn-ghost" style="margin-left:16px;">Get the Blueprint — $5</a>
   </div>
 </section>
 </main>
@@ -671,7 +700,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <span>© 2026 The Email Automation Blueprint. All rights reserved.</span>
     <span>Educational product — results depend on your own effort and market.</span>
-    <span>Powered by Barusology INITIATIVE Inc.</span>
+    <span>Published by <a href="/about-us">Barusology Initiative</a></span>
     <nav aria-label="Footer">
       <a href="welcome-email-automation-guide">Free implementation guide</a>
       <a href="welcome-email-automation-planner">Free workflow planner</a>

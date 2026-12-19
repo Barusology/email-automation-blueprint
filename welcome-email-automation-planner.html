@@ -42,17 +42,19 @@
     @media(max-width:640px){body{font-size:16px}main{padding:32px 18px 50px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.planner,.notice,.result{padding:16px}}
     @media print{body{background:#fff;font-size:12pt}header,footer,.planner,.notice,.actions,#status,.how-to{display:none!important}main{max-width:none;padding:0}.result{border:0;padding:0}h1{font-size:24pt}#plan-output{font-size:10pt}}
   </style>
-  <script>(function(s){s.dataset.zone='12339044',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  
+<meta name="google-adsense-account" content="ca-pub-5817549134036094">
+
 </head>
 <body>
-  <header><nav aria-label="Main navigation"><a href="/">The Email Automation Blueprint</a><span><a href="/about-us">About Us</a> · <a href="/welcome-email-automation-guide">Free guide</a> · <a href="/privacy-policy">Privacy</a></span><a href="/blog">Blog</a></nav></header>
+  <header><nav aria-label="Main navigation"><a href="/">The Email Automation Blueprint</a><span><a href="/about-us">About Us</a> · <a href="/welcome-email-automation-guide">Free guide</a> · <a href="/tools/dmarc-record-generator">DMARC tool</a> · <a href="/privacy-policy">Privacy</a></span><a href="/blog">Blog</a></nav></header>
   <main>
     <h1>Free welcome email automation planner</h1>
     <p class="intro">Turn a signup promise into a testable workflow outline. Fill in what the subscriber requested, what each message should do, and when the sequence should stop. The planner creates a plain-text plan you can copy, edit, or print.</p>
     <p class="notice"><strong>Your entries stay in this browser page.</strong> This tool does not submit the form, save your entries, or send them to a server. Copy or print your plan before leaving if you want to keep it.</p>
 
     <section class="how-to" aria-labelledby="how-to-title">
-      <h2 id="how-to-title">How to use the planner</h2>
+      <h2 id="how-to-title">Quick start</h2>
       <ol>
         <li>Describe one signup source and the specific thing the person expects to receive.</li>
         <li>Give each message one useful job; decide what condition changes a follow-up, if any.</li>
@@ -122,13 +124,54 @@
       <p id="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="how-to" aria-labelledby="next-title">
-      <h2 id="next-title">Next: test before launch</h2>
+    <section class="how-to" aria-labelledby="planner-purpose">
+      <h2 id="planner-purpose">What the planner is for</h2>
+      <p>The planner turns the promise on a signup form into a workflow outline you can build, review, and test. It keeps the important decisions in one place: who the sequence is for, what starts it, what each message should do, when a branch changes the path, and when the sequence must stop. It is deliberately platform-independent, so the same plan works whether you build in Mailchimp, Brevo, Kit, ActiveCampaign, Klaviyo, or another tool.</p>
+      <p>Use it before you open your email platform's automation builder. Writing the plan first makes it easier to spot a missing message, a vague promise, or a stop rule that was never decided. The generated output is plain text, so you can paste it into a project note, share it with a client, or print it for a review.</p>
+
+      <h2>Planning steps in detail</h2>
+      <ol>
+        <li><strong>Name one workflow.</strong> Use a specific name such as "Setup checklist welcome" rather than "Email series." One workflow should have one entry event and one clear purpose.</li>
+        <li><strong>Describe the audience and the promise.</strong> Write down who enters the sequence and the exact resource or update they asked to receive. If the signup form promises a checklist, the first message should deliver that checklist.</li>
+        <li><strong>Define the entry event.</strong> Name the form or action that starts the workflow, and whether confirmation is required. If double opt-in is enabled, say that the sequence begins only after the contact confirms.</li>
+        <li><strong>Give each message one job.</strong> The first message delivers the promise. A follow-up can explain how to use the resource, answer a likely question, or offer a relevant next step. If there is no useful job for a message, leave it out.</li>
+        <li><strong>Decide the branch and timing.</strong> State the condition that changes the path, such as clicking a link or choosing a topic, and what the person receives on each side. Note when the follow-up should be considered, for example after enough time to use the resource.</li>
+        <li><strong>Write the stop rules.</strong> Include unsubscribe, suppression, bounced addresses, and any goal that makes later messages irrelevant, such as completing a purchase or requesting the next resource.</li>
+        <li><strong>Define the success check.</strong> Choose observable outcomes such as delivery, a click on the intended link, or a completed action. Then generate the plan, resolve every "To decide" item, and test it before launch.</li>
+      </ol>
+
+      <h2>Filled-in example: a setup checklist welcome sequence</h2>
+      <p>Here is a completed example for a small site that offers a free email authentication checklist. You can adapt the fields to your own resource.</p>
+      <ul>
+        <li><strong>Workflow name:</strong> Setup checklist welcome</li>
+        <li><strong>Audience:</strong> People who requested the email authentication checklist from the free tools page.</li>
+        <li><strong>Entry event:</strong> Submission of the checklist form on the website, with double opt-in confirmation required before the sequence begins.</li>
+        <li><strong>Promise:</strong> The one-page SPF, DKIM, and DMARC checklist, delivered as a download link in the first email.</li>
+        <li><strong>First message:</strong> Deliver the checklist link, explain that it takes about 30 minutes to work through, and say that the next email will cover the most common setup mistake.</li>
+        <li><strong>Follow-up timing:</strong> Two days after the first message, or the next morning if the first message was opened on a weekday afternoon.</li>
+        <li><strong>Follow-up purpose:</strong> Explain how to check whether a domain has too many SPF lookups, with a link to the DMARC guide.</li>
+        <li><strong>Branch or condition:</strong> If the contact clicked the checklist link, send a short "how did it go?" email offering the DMARC tool; otherwise send a reminder with the checklist link. Leave blank if no branch is needed.</li>
+        <li><strong>Stop rules:</strong> Stop on unsubscribe, hard bounce, spam complaint, or suppression; exit early if the contact replies asking for help, so a person can take over.</li>
+        <li><strong>Success check:</strong> The contact receives the first email, the checklist link returns a successful page, and each branch delivers the intended message once.</li>
+      </ul>
+      <p>When you click <strong>Generate my plan</strong>, the planner produces a compact outline with those entries. Keep the outline beside the workflow while you build it, and use it as the source of truth when you run the testing checklist.</p>
+
+      <h2>Common mistakes to avoid</h2>
+      <ul>
+        <li><strong>Combining several signup sources in one workflow without naming them.</strong> A form on a blog post and a popup on the homepage may promise different things. Either use separate workflows or write a clear promise that covers both.</li>
+        <li><strong>Leaving the first message as "say hello."</strong> The first email should deliver what the person asked for. A greeting without the resource is a broken promise.</li>
+        <li><strong>Forgetting confirmation.</strong> If double opt-in is enabled, the contact cannot receive marketing mail until they confirm. Write that into the entry event so tests match reality.</li>
+        <li><strong>No stop rule.</strong> Without unsubscribe, bounce, and goal-based exit rules, a welcome sequence can keep sending after it has become irrelevant or unwanted.</li>
+        <li><strong>Testing only the preview.</strong> A preview shows how an email looks; it does not prove the trigger, delay, branch, or suppression works. Run a controlled test contact through the whole workflow.</li>
+        <li><strong>Writing "To decide" and forgetting it.</strong> Every placeholder in the generated plan is an unfinished decision. Resolve them before launch, then re-check the saved workflow.</li>
+      </ul>
+
+      <h2>Next: test before launch</h2>
       <p>Use the <a href="/welcome-email-automation-testing-checklist">welcome automation testing checklist</a> to check confirmation, duplicate enrollment, branches, timing, unsubscribe handling, links, and rendering. For a fuller explanation of the planning steps, read the <a href="/welcome-email-automation-guide">free welcome email automation guide</a>.</p>
       <p>This worksheet is a planning aid, not legal advice. Email rules and platform features vary; check the current requirements that apply to your audience and tools.</p>
     </section>
   </main>
-  <footer><div class="inner"><span>© 2026 Barusology INITIATIVE Inc.</span><span><a href="/">Home</a> · <a href="/about-us">About Us</a> · <a href="/contact">Contact Us</a> · <a href="/welcome-email-automation-testing-checklist">Testing checklist</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a> · <a href="/disclaimer">Disclaimer</a> · <a href="mailto:contact@emailpro.website">Email support</a></span></div><a href="/blog">Blog</a></footer>
+  <footer><div class="inner"><span>© 2026 Barusology Initiative</span><span><a href="/">Home</a> · <a href="/about-us">About Us</a> · <a href="/contact">Contact Us</a> · <a href="/welcome-email-automation-testing-checklist">Testing checklist</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a> · <a href="/disclaimer">Disclaimer</a> · <a href="mailto:contact@emailpro.website">Email support</a></span></div><a href="/blog">Blog</a></footer>
   <script>
     const form = document.getElementById('planner-form');
     const result = document.getElementById('result');

@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="/assets/site-docs.css">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__docsReady){var e=document.querySelectorAll('.reveal');for(var i=0;i<e.length;i++)e[i].classList.add('in');}},3000);</script>
 <script src="/assets/site-docs.js" defer></script>
-  <script>(function(s){s.dataset.zone='12339044',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -55,7 +55,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/welcome-email-automation-testing-checklist">Checklist</a>
       <a href="/about-us" aria-current="page">About Us</a>
       <a href="/contact">Contact Us</a>
-    <a href="/blog">Blog</a></div>
+    <a href="/blog">Blog</a>
+      <a href="/tools/dmarc-record-generator">DMARC tool</a>
+    </div>
     <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="nav-cta">Get the Blueprint →</a>
   </div>
 </nav>
@@ -72,14 +74,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="sheet-label mono">
       <span>DOC NO. EAB-001 — PUBLISHER &amp; MISSION</span>
-      <span>REV 2026-11-08 — EMAILPRO.WEBSITE</span>
+      <span>REV 2026-12-19 — EMAILPRO.WEBSITE</span>
     </div>
     <div class="doc-chip mono">SITE DOCUMENT · 01 / 05</div>
     <h1 class="hero-title">
       <span class="h-line"><span style="--d:.1s">About Barusology &amp; The</span></span>
       <span class="h-line"><span style="--d:.24s"><em>Email Automation Blueprint</em></span></span>
     </h1>
-    <p class="hero-lede">The people, standards, and mission behind the blueprints — every workflow tested on live systems before it earns a place on this site.</p>
+    <p class="hero-lede">The people, standards, and mission behind the blueprints — practical email automation guidance written and reviewed by the site owner.</p>
     <div class="hero-chips">
       <a class="hero-chip" style="--d:.70s" href="#mission">Our mission</a>
       <a class="hero-chip" style="--d:.78s" href="#standards">Editorial standards</a>
@@ -102,8 +104,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </g>
         <g class="node-fade nf3">
           <rect x="520" y="55" width="160" height="74" rx="8" fill="none" stroke="#E8A94A" stroke-width="1.4"/>
-          <text x="600" y="84" fill="#E8A94A" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">LIVE TEST</text>
-          <text x="600" y="106" fill="#EAF6F8" font-family="Space Grotesk" font-weight="600" font-size="13" text-anchor="middle">Production env</text>
+          <text x="600" y="84" fill="#E8A94A" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">REVIEW</text>
+          <text x="600" y="106" fill="#EAF6F8" font-family="Space Grotesk" font-weight="600" font-size="13" text-anchor="middle">Settings checked</text>
         </g>
         <g class="node-fade nf4">
           <rect x="770" y="55" width="160" height="74" rx="8" fill="none" stroke="#3FAE84" stroke-width="1.4"/>
@@ -111,7 +113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <text x="850" y="106" fill="#EAF6F8" font-family="Space Grotesk" font-weight="600" font-size="13" text-anchor="middle">Updated regularly</text>
         </g>
       </svg>
-      <div class="schem-caption">FIG. 01 — HOW EVERY BLUEPRINT EARNS ITS PLACE ON THIS SITE</div>
+      <div class="schem-caption">FIG. 01 — HOW WE RESEARCH, REVIEW, AND UPDATE EACH GUIDE</div>
     </div>
   </div>
 </header>
@@ -125,43 +127,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="#overview">Overview</a>
           <a href="#mission">Our mission</a>
           <a href="#standards">Editorial standards</a>
+          <a href="#author">Who runs this site</a>
           <a href="#start-here">Start with a free tool</a>
         </nav>
-        <div class="rail-status">REV 2026-11-08<br>STATUS: <span class="ok">● CURRENT</span></div>
+        <div class="rail-status">REV 2026-12-19<br>STATUS: <span class="ok">● CURRENT</span></div>
       </aside>
 
       <article class="doc-article">
         <section class="doc-section reveal" id="overview">
           <div class="sec-head"><span class="sec-index">SEC. 01</span></div>
           <h2>Welcome</h2>
-          <div class="updated-line">Last updated: November 8, 2026</div>
+          <div class="updated-line">Last updated: December 19, 2026</div>
           <p>Welcome to <strong>Email Automation Blueprint</strong>, an engineering and lifecycle marketing resource curated by Barusology.</p>
           <div class="pub-note">
             <div class="badge" aria-hidden="true">B</div>
-            <p><span class="mono">PUBLISHER OF RECORD</span>This site and its resources are published by <strong>Barusology INITIATIVE Inc.</strong> Questions, corrections, and support requests go to <a href="mailto:contact@emailpro.website">contact@emailpro.website</a>. The site is not affiliated with or endorsed by Google or any email-platform provider mentioned in its material.</p>
+            <p><span class="mono">PUBLISHER OF RECORD</span>This site and its resources are published by <strong>Barusology Initiative</strong>. Questions, corrections, and support requests go to <a href="mailto:contact@emailpro.website">contact@emailpro.website</a>. The site is not affiliated with or endorsed by Google or any email-platform provider mentioned in its material.</p>
           </div>
         </section>
 
         <section class="doc-section reveal" id="mission">
           <div class="sec-head"><span class="sec-index">SEC. 02</span></div>
           <h2>Our Mission</h2>
-          <p>Modern email automation is often plagued by poor deliverability, broken trigger logic, and outdated nurturing funnels. Our mission is to provide developers, growth engineers, and business owners with tested, technical blueprints covering ESP integrations (SendGrid, Postmark, Mailchimp, Klaviyo), webhook triggers, DNS/DMARC authentication, and automated lifecycle sequences.</p>
+          <p>Modern email automation can involve deliverability, trigger logic, and lifecycle messaging decisions. Our mission is to provide developers, growth engineers, and business owners with practical technical walkthroughs covering email-platform workflows, webhook triggers, DNS/DMARC authentication, and automated lifecycle sequences.</p>
         </section>
 
         <section class="doc-section reveal" id="standards">
           <div class="sec-head"><span class="sec-index">SEC. 03</span></div>
           <h2>Editorial Standards</h2>
-          <p>Every workflow and technical guide published on this site is tested on live production environments and updated regularly to match evolving email sender requirements (such as Google and Yahoo's 2024+ sender authentication mandates).</p>
+          <p>These guides explain workflows and technical concepts with step-by-step instructions and reusable templates. They are educational resources; we do not claim that every workflow has been tested in a live production environment. Sender requirements and platform interfaces can change, so verify current requirements with the provider before making changes.</p>
+          <ul>
+            <li>Articles are written and reviewed by the site owner, not copied from vendors.</li>
+            <li>I do not promise income or results.</li>
+            <li>Prices and features change, so I tell you to verify them with the vendor.</li>
+            <li>Corrections are welcome at <a href="mailto:contact@emailpro.website">contact@emailpro.website</a>.</li>
+          </ul>
           <div class="callout info">
             <div class="callout-title">Found something outdated?</div>
-            <p>Platforms change their interfaces and sender rules without notice. If an instruction no longer matches what you see on screen, <a href="/contact">tell us</a> — corrections are reviewed and credited in the next revision.</p>
+            <p>Platforms change their interfaces and sender rules without notice. If an instruction no longer matches what you see on screen, <a href="/contact">send us the page and details</a> so the information can be reviewed.</p>
           </div>
         </section>
 
-        <section class="doc-section reveal" id="start-here">
+        <section class="doc-section reveal" id="author">
           <div class="sec-head"><span class="sec-index">SEC. 04</span></div>
+          <h2>Who runs this site</h2>
+          <p>The Email Automation Blueprint is published by Barusology Initiative, which builds mobile apps, digital products and software. I created this site to explain email automation in plain language: how welcome sequences work, how to authenticate a sending domain, and how to test a workflow before it goes live.</p>
+          <p>The guides here come from setting up and testing automations myself. When I describe a platform setting, I have looked at it on screen. When a platform changes, I update the page and change the "last updated" date.</p>
+          <p><strong>BarusTUTOR</strong> writes and maintains this site. Location: Lagos, Nigeria. Contact: <a href="mailto:contact@emailpro.website">contact@emailpro.website</a>.</p>
+          <h3>Corrections and updates</h3>
+          <p>Each guide shows its publication and update dates. Found a mistake? Email us and we will review it for correction.</p>
+        </section>
+
+        <section class="doc-section reveal" id="start-here">
+          <div class="sec-head"><span class="sec-index">SEC. 05</span></div>
           <h2>Start with a free tool</h2>
-          <p>Three free, practical resources put the mission into practice — no account, no payment, no email required to use them.</p>
+          <p>Four free, practical resources put the mission into practice — no account, no payment, no email required to use them.</p>
           <div class="tool-grid">
             <a class="tool-card" href="/welcome-email-automation-guide">
               <span class="tag">FREE GUIDE</span>
@@ -181,6 +200,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p>Observable QA cases for triggers, branches, delays, links, and unsubscribes.</p>
               <span class="go">RUN THE CHECKS</span>
             </a>
+            <a class="tool-card" href="/tools/dmarc-record-generator">
+              <span class="tag">FREE TOOL</span>
+              <h3>DMARC Record Generator</h3>
+              <p>Build a DMARC TXT record and get a host name to publish in your DNS settings.</p>
+              <span class="go">GENERATE A RECORD</span>
+            </a>
           </div>
         </section>
       </article>
@@ -198,7 +223,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="cross-card reveal" style="--d:.05s" href="/contact">
         <span class="tag">DOC 002</span>
         <h3>Contact Us</h3>
-        <p>A monitored inbox with a 24–48 hour reply window.</p>
+        <p>Contact details for questions and feedback.</p>
         <span class="go">OPEN DOCUMENT</span>
       </a>
       <a class="cross-card reveal" style="--d:.12s" href="/privacy-policy">
@@ -245,7 +270,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/"><span class="mark">✉</span><span class="logo-text">The Email Automation Blueprint</span></a>
-        <p>Practical, permission-based email automation education — engineered and published by Barusology INITIATIVE Inc. · <a href="/blog">Blog</a></p>
+        <p>Practical, permission-based email automation education — engineered and published by <a href="/about-us">Barusology Initiative</a> · <a href="/blog">Blog</a></p>
         <a href="mailto:contact@emailpro.website">contact@emailpro.website</a>
       </div>
       <nav class="footer-col" aria-label="Site documents">
@@ -270,7 +295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Barusology INITIATIVE Inc. All rights reserved.</span>
+      <span>© 2026 Barusology Initiative. All rights reserved.</span>
       <span>Educational product — results depend on your own effort and market.</span>
     </div>
   </div>

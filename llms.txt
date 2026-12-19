@@ -2,19 +2,21 @@
 > Practical, platform-independent guides, checklists, and templates for building permission-based email marketing automations.
 
 ## Core Free Resources
-- [Free Implementation Guide](https://emailpro.website/welcome-email-automation-guide.html): Step-by-step walkthrough of a permission-based welcome email sequence.
-- [Free Workflow Planner](https://emailpro.website/welcome-email-automation-planner.html): Template for mapping triggers, delays, and conditional splits.
-- [Email Automation Testing Checklist](https://emailpro.website/welcome-email-automation-testing-checklist.html): Pre-launch QA checklist covering SPF, DKIM, DMARC, links, and suppression rules.
-- [What Is a Chatbot?](https://emailpro.website/blog/what-is-a-chatbot-and-how-to-use-one.html): Plain-English guide to chatbot types, setup, email integration, and measurement.
+- [Free Implementation Guide](https://emailpro.website/welcome-email-automation-guide): Step-by-step walkthrough of a permission-based welcome email sequence.
+- [Free Workflow Planner](https://emailpro.website/welcome-email-automation-planner): Template for mapping triggers, delays, and conditional splits.
+- [Email Automation Testing Checklist](https://emailpro.website/welcome-email-automation-testing-checklist): Pre-launch QA checklist covering SPF, DKIM, DMARC, links, and suppression rules.
+- [SPF, DKIM and DMARC Explained](https://emailpro.website/blog/spf-dkim-dmarc-explained): Step-by-step guide to authenticating a sending domain and rolling out DMARC safely.
+- [Brevo Welcome Automation Demo](https://emailpro.website/blog/brevo-welcome-automation-demo): Illustrative proof-of-work demo by BarusTUTOR with a workflow screenshot and interactive simulator.
+- [Email Automation Blog](https://emailpro.website/blog): Practical guides on welcome sequences, drip campaigns, abandoned carts, testing, and best practices.
 
 ## Paid Educational Product
 - [The Email Automation Blueprint ($5)](https://emailpro.website/): 32-page illustrated PDF and editable Word SOPs covering workspace setup, list building, welcome sequences, cart recovery, and client acquisition for Mailchimp, Kit, ActiveCampaign, Brevo, Klaviyo, and HubSpot.
 
 ## Company and Legal
-- Operated by Barusology INITIATIVE Inc.
+- Operated by Barusology Initiative.
 - Support: contact@emailpro.website
-- [About](https://emailpro.website/about-us.html)
-- [Contact](https://emailpro.website/contact.html)
-- [Privacy Policy](https://emailpro.website/privacy-policy.html)
-- [Terms of Service](https://emailpro.website/terms-of-service.html)
-- [Disclaimer](https://emailpro.website/disclaimer.html)
+- [About](https://emailpro.website/about-us)
+- [Contact](https://emailpro.website/contact)
+- [Privacy Policy](https://emailpro.website/privacy-policy)
+- [Terms of Service](https://emailpro.website/terms-of-service)
+- [Disclaimer](https://emailpro.website/disclaimer)

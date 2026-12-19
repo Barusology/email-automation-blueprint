@@ -58,10 +58,12 @@
     @media(max-width:600px){body{font-size:16px}main{padding:32px 20px 52px}.contents,.note,.table-wrap{padding:14px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
-  <script>(function(s){s.dataset.zone='12339044',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  
+<meta name="google-adsense-account" content="ca-pub-5817549134036094">
+
 </head>
 <body>
-  <header><nav aria-label="Main navigation"><a href="/">The Email Automation Blueprint</a><span><a href="/about-us">About Us</a> · <a href="/welcome-email-automation-planner">Free planner</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms-of-service">Terms</a></span><a href="/blog">Blog</a></nav></header>
+  <header><nav aria-label="Main navigation"><a href="/">The Email Automation Blueprint</a><span><a href="/about-us">About Us</a> · <a href="/welcome-email-automation-planner">Free planner</a> · <a href="/tools/dmarc-record-generator">DMARC tool</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms-of-service">Terms</a></span><a href="/blog">Blog</a></nav></header>
   <main>
     <article>
       <p class="eyebrow">Practical testing guide</p>
@@ -76,6 +78,8 @@
           <li><a href="#matrix">Run the test cases</a></li>
           <li><a href="#diagnose">Diagnose common failures</a></li>
           <li><a href="#record">Record results and launch deliberately</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#mistakes">Common testing mistakes</a></li>
         </ul>
       </nav>
 
@@ -134,6 +138,42 @@
         <p>Open rates can be distorted by privacy features and image loading. Use delivery outcomes, clicks, unsubscribes, and the intended next action as context, and avoid treating a single metric as proof that an email caused a business result.</p>
       </section>
 
+      <section id="example">
+        <h2>5. Worked example: testing a three-message welcome sequence</h2>
+        <p>Suppose a site offers a free setup checklist. The workflow has three messages: Message 1 delivers the checklist immediately; Message 2 arrives two days later with a common setup mistake and a link to a DMARC guide; Message 3 arrives a day after that with an optional offer. The expected entry event is a confirmed form signup, and the stop rules are unsubscribe, hard bounce, and early exit when the contact replies.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Test scenario</th><th>What you do</th><th>Expected result</th></tr></thead>
+            <tbody>
+              <tr><td>Confirmed opt-in</td><td>Submit the form with a fresh test address, then click the confirmation link.</td><td>The contact enters the workflow once and Message 1 arrives with a working checklist link.</td></tr>
+              <tr><td>Unconfirmed opt-in</td><td>Submit the form with another test address but do not confirm.</td><td>No marketing message arrives while the address remains unconfirmed.</td></tr>
+              <tr><td>Duplicate signup</td><td>Submit the same confirmed address a second time.</td><td>The contact does not receive a second copy of Message 1 unless re-entry is intentionally configured and documented.</td></tr>
+              <tr><td>Short-delay test</td><td>Temporarily set the two-day delay to a few minutes in the test copy, then submit a fresh address.</td><td>Message 2 arrives in the shortened test window, in the correct order, with the intended link.</td></tr>
+              <tr><td>Branch or link click</td><td>Click the DMARC guide link in Message 2, then check the next step.</td><td>Any configured branch or exit behaves as planned, and the contact is not sent a message meant only for non-clickers.</td></tr>
+              <tr><td>Unsubscribe mid-sequence</td><td>Unsubscribe a test contact after Message 1 and before Message 2 is due.</td><td>No further marketing messages arrive, and the contact shows as unsubscribed or suppressed in the platform.</td></tr>
+              <tr><td>Reply/early exit</td><td>Reply to Message 1 from the test inbox if the workflow exits on reply.</td><td>The contact exits the sequence or is tagged for a human follow-up, and later messages stop.</td></tr>
+              <tr><td>Production timing restored</td><td>Before publishing, inspect the saved workflow delay and time zone.</td><td>The two-day and one-day delays are restored, the test address is not in the production audience, and the workflow is ready to publish.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Record the actual result for each row. If a row fails, fix the workflow and re-run that scenario plus any row that shares the same trigger, condition, or message. A test log with dates and workflow versions is more useful than a one-time "looks good."</p>
+      </section>
+
+      <section id="mistakes">
+        <h2>6. Common testing mistakes</h2>
+        <ul>
+          <li><strong>Testing from the editor preview only.</strong> A preview shows layout, not whether the entry event fired, the delay counts from the right moment, or a branch routed correctly. Send real messages to controlled inboxes.</li>
+          <li><strong>Using a production audience for the test.</strong> Always connect the test workflow to a test list or test mode so a mistake cannot message real subscribers.</li>
+          <li><strong>Skipping the unconfirmed case.</strong> When double opt-in is enabled, confirm that the sequence stays paused until the address is verified.</li>
+          <li><strong>Forgetting the duplicate-entry test.</strong> Re-submitting a form or repeating the entry event is common. Decide whether the sequence should restart, continue, or ignore the repeat, then verify it.</li>
+          <li><strong>Checking only the happy path.</strong> Test unsubscribe, suppression, a hard bounce, a blank personalization field, and each side of any branch.</li>
+          <li><strong>Leaving shortened test delays in production.</strong> Restore the real delays and time zone, save the workflow, and inspect the saved version before enabling it.</li>
+          <li><strong>Assuming the first result is permanent.</strong> Any change to a trigger, condition, delay, email, or suppression rule can affect behavior. Re-run the affected tests after every change.</li>
+          <li><strong>Measuring only opens.</strong> Privacy features and image blocking distort open rates. Use delivery outcomes, clicks on the intended link, unsubscribes, and the completed action as your primary evidence.</li>
+        </ul>
+        <p>Keep the checklist short enough to repeat. A few well-chosen observable tests, run consistently, catch more problems than a long list that is skipped before launch.</p>
+      </section>
+
       <section aria-labelledby="sources">
         <h2 id="sources">Sources and further reading</h2>
         <ul>
@@ -146,6 +186,6 @@
       <p class="note">Plan a sequence with the <a href="/welcome-email-automation-planner">free workflow planner</a>, then read the <a href="/welcome-email-automation-guide">welcome email automation guide</a>. Learn more about the publisher on the <a href="/about-us">About page</a>.</p>
     </article>
   </main>
-  <footer><div class="inner"><span>© 2026 Barusology INITIATIVE Inc.</span><span><a href="/">Home</a> · <a href="/about-us">About Us</a> · <a href="/contact">Contact Us</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a> · <a href="/disclaimer">Disclaimer</a> · <a href="mailto:contact@emailpro.website">Email support</a></span></div><a href="/blog">Blog</a></footer>
+  <footer><div class="inner"><span>© 2026 Barusology Initiative</span><span><a href="/">Home</a> · <a href="/about-us">About Us</a> · <a href="/contact">Contact Us</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a> · <a href="/disclaimer">Disclaimer</a> · <a href="mailto:contact@emailpro.website">Email support</a></span></div><a href="/blog">Blog</a></footer>
 </body>
 </html>

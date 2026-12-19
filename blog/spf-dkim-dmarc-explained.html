@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPF, DKIM and DMARC Explained: How to Set Up Email Authentication</title>
+<meta name="description" content="Learn what SPF, DKIM and DMARC do, how to publish each DNS record, and how to move from monitoring to enforcement without blocking your own email.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://emailpro.website/blog/spf-dkim-dmarc-explained">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://emailpro.website/blog/spf-dkim-dmarc-explained">
+<meta property="og:title" content="SPF, DKIM and DMARC Explained: How to Set Up Email Authentication Step by Step">
+<meta property="og:description" content="Learn what SPF, DKIM and DMARC do, how to publish each DNS record, and how to move from monitoring to enforcement without blocking your own email.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/site-docs.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SPF, DKIM and DMARC Explained: How to Set Up Email Authentication Step by Step",
+  "description": "Learn what SPF, DKIM and DMARC do, how to publish each DNS record, and how to move from monitoring to enforcement without blocking your own email.",
+  "author": { "@type": "Person", "name": "BarusTUTOR", "url": "https://emailpro.website/about-us#author" },
+  "publisher": { "@type": "Organization", "name": "Barusology Initiative", "url": "https://emailpro.website/" },
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "mainEntityOfPage": "https://emailpro.website/blog/spf-dkim-dmarc-explained"
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-5817549134036094">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5817549134036094" crossorigin="anonymous"></script>
+<style>
+  pre{background:#071B2F;color:#EAF6F8;padding:18px 20px;border-radius:10px;overflow-x:auto;font:14px/1.6 ui-monospace,Consolas,monospace;border:1px solid rgba(127,227,238,.25);margin:18px 0}
+  code{font-family:ui-monospace,Consolas,monospace}
+  p code,li code{background:#EDE7D8;padding:2px 6px;border-radius:4px;font-size:.92em}
+  pre code{background:transparent;padding:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="mark">✉</span><span class="logo-text">The Email Automation Blueprint</span></a>
+    <div class="nav-links">
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/welcome-email-automation-guide">Free guide</a>
+      <a href="/welcome-email-automation-planner">Planner</a>
+      <a href="/welcome-email-automation-testing-checklist">Checklist</a>
+      <a href="/tools/dmarc-record-generator">DMARC tool</a>
+    </div>
+  </div>
+</nav>
+<main id="main-content" class="doc-body">
+  <article class="wrap-narrow" style="padding-top:64px;padding-bottom:64px">
+    <p class="mono">EMAIL AUTHENTICATION GUIDE · PUBLISHED DECEMBER 19, 2026</p>
+    <h1>SPF, DKIM and DMARC Explained: How to Set Up Email Authentication Step by Step</h1>
+    <p class="byline">By <a href="/about-us#author"><strong>BarusTUTOR</strong></a> · Published <time datetime="2026-12-19">December 19, 2026</time> · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
+    <p class="hero-lede">If your welcome emails land in spam, or your automation platform keeps warning you about "unauthenticated" mail, the cause is usually the same: the receiving server cannot verify that your domain really sent the message. Three DNS-based standards solve this: SPF, DKIM and DMARC. This guide explains what each one does, shows exactly what the records look like, and walks through a safe order of rollout.</p>
+    <p>Throughout, <code>example.com</code> stands in for your own domain.</p>
+
+    <h2>Why authentication matters for automated email</h2>
+    <p>Automated emails such as welcome sequences, receipts and cart reminders are sent in volume, from software, often through a third-party platform. That pattern looks a lot like spam and phishing to mailbox providers, so they check whether the sending service is allowed to use your domain.</p>
+    <p>Since February 2024, Google and Yahoo have required senders who send large volumes (Google's threshold is about 5,000 messages a day to Gmail addresses) to authenticate with SPF, DKIM and DMARC, to offer one-click unsubscribe on marketing mail, and to keep spam complaint rates low. Even if you send far less than that, authenticated mail is treated as more trustworthy, and the setup takes less than an hour. Check Google's and Yahoo's current sender guidelines before you rely on any specific threshold, because providers update them.</p>
+
+    <h2>SPF: who is allowed to send for your domain</h2>
+    <p><strong>Sender Policy Framework (SPF)</strong> is a list, published in DNS, of the servers and services allowed to send mail using your domain in the envelope sender address (the "Return-Path").</p>
+    <p>An SPF record is a TXT record on your root domain:</p>
+<pre><code>Host:  @
+Type:  TXT
+Value: v=spf1 include:_spf.google.com include:sendgrid.net ~all</code></pre>
+    <p>Reading it left to right:</p>
+    <ul>
+      <li><code>v=spf1</code> marks the record as SPF.</li>
+      <li>Each <code>include:</code> authorizes another sender's published list. Your email platform's setup page will tell you which include to add.</li>
+      <li><code>~all</code> is a soft fail: mail from anywhere else is suspicious but usually still delivered. <code>-all</code> is a hard fail. Most people start with <code>~all</code>.</li>
+    </ul>
+    <p>Three common SPF mistakes:</p>
+    <ol>
+      <li><strong>Two SPF records.</strong> A domain must have exactly one SPF TXT record. If you add a second one for a new tool, both can break. Merge them into one line.</li>
+      <li><strong>Too many lookups.</strong> SPF allows at most 10 DNS lookups. Each <code>include:</code> can trigger more lookups inside it, so stacking many services can push you over the limit and cause a "permerror."</li>
+      <li><strong>Forgetting a sender.</strong> Your CRM, support desk and billing system may all send mail as your domain. List every one.</li>
+    </ol>
+
+    <h2>DKIM: proof the message was not altered</h2>
+    <p><strong>DomainKeys Identified Mail (DKIM)</strong> adds a cryptographic signature to each message. The sending platform signs with a private key; receivers fetch the matching public key from your DNS and verify the signature.</p>
+    <p>You normally do not generate keys yourself. Your email platform gives you a record, usually a CNAME or TXT, like this:</p>
+<pre><code>Host:  s1._domainkey.example.com
+Type:  CNAME
+Value: s1.domainkey.u1234567.wl.sendgrid.net</code></pre>
+    <p>The part before <code>._domainkey</code> is called the <strong>selector</strong>. It lets one domain have several keys, one per sending service. After you publish the record, go back to your platform and click its verify or authenticate button.</p>
+    <p>DKIM survives forwarding better than SPF, which is why it is the more reliable of the two for DMARC purposes.</p>
+
+    <h2>DMARC: the policy that ties them together</h2>
+    <p><strong>Domain-based Message Authentication, Reporting and Conformance (DMARC)</strong> does two things. It tells receivers what to do when a message fails authentication, and it asks them to send you reports about mail claiming to be from your domain.</p>
+    <p>DMARC passes when either SPF or DKIM passes <strong>and aligns</strong> with the domain in the visible From address. Alignment is the detail people miss: if your platform signs DKIM as <code>sendgrid.net</code> instead of <code>example.com</code>, DKIM can pass technically but fail DMARC alignment. Setting up a custom authenticated domain in your platform fixes that.</p>
+    <p>A starter DMARC record:</p>
+<pre><code>Host:  _dmarc
+Type:  TXT
+Value: v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com</code></pre>
+    <ul>
+      <li><code>p=none</code> means monitor only. Nothing is blocked.</li>
+      <li><code>rua=</code> is where daily aggregate reports are sent. These are XML files, so most people route them to a free report-reading service.</li>
+      <li><code>p=quarantine</code> asks receivers to treat failures as suspicious, usually spam foldering.</li>
+      <li><code>p=reject</code> asks receivers to refuse failing mail.</li>
+      <li><code>pct=</code> lets you apply the policy to a percentage of mail while you ramp up, for example <code>pct=25</code>.</li>
+    </ul>
+    <p>You can build this record without hand-typing it using the <a href="/tools/dmarc-record-generator">DMARC Record Generator</a>.</p>
+
+    <h2>A safe rollout order</h2>
+    <p>Rushing to <code>p=reject</code> is the most common way people block their own invoices and password resets. Use this sequence instead:</p>
+    <ol>
+      <li><strong>Inventory every sender.</strong> List each service that sends mail as your domain: marketing platform, transactional email, helpdesk, CRM, website forms, and your regular mailbox provider.</li>
+      <li><strong>Publish SPF.</strong> One record, all senders included.</li>
+      <li><strong>Enable DKIM</strong> in every sending service, using your own domain.</li>
+      <li><strong>Publish DMARC at <code>p=none</code></strong> with a <code>rua</code> address.</li>
+      <li><strong>Read reports for two to four weeks.</strong> Look for legitimate sources that fail. Fix them by adding SPF includes or turning on DKIM for that service.</li>
+      <li><strong>Move to <code>p=quarantine; pct=25</code>,</strong> then 50, then 100, watching for complaints about missing mail at each step.</li>
+      <li><strong>Move to <code>p=reject</code></strong> once reports show only unauthorized sources failing.</li>
+    </ol>
+
+    <h2>How to test your setup</h2>
+    <ul>
+      <li>Send a test message to a Gmail account, open it, choose <strong>Show original</strong>, and look for <code>SPF: PASS</code>, <code>DKIM: PASS</code> and <code>DMARC: PASS</code>.</li>
+      <li>Look up your records with a DNS lookup tool or the command line:</li>
+    </ul>
+<pre><code>dig TXT example.com +short
+dig TXT _dmarc.example.com +short
+dig CNAME s1._domainkey.example.com +short</code></pre>
+    <ul>
+      <li>Re-test after any DNS change, since records can take minutes to hours to propagate.</li>
+      <li>Run through the <a href="/welcome-email-automation-testing-checklist">email automation testing checklist</a> before you switch a new workflow on.</li>
+    </ul>
+
+    <h2>Troubleshooting</h2>
+    <p><strong>"SPF permerror" or "too many DNS lookups."</strong> Remove services you no longer use, or replace includes with a flattening service your DNS provider supports.</p>
+    <p><strong>DKIM passes but DMARC fails.</strong> Check alignment: the DKIM signing domain should match your From domain. Set up a custom sending domain in your platform.</p>
+    <p><strong>No DMARC reports arrive.</strong> Confirm the record is on <code>_dmarc.example.com</code> (not the root), that the syntax has semicolons between tags, and that the report address accepts mail. Reports usually arrive once a day, not instantly.</p>
+    <p><strong>Mail from a forwarding address fails.</strong> Forwarding often breaks SPF. DKIM should still pass, which is another reason to enable it everywhere.</p>
+
+    <h2>Quick checklist</h2>
+    <ul>
+      <li>One SPF record, under 10 lookups</li>
+      <li>DKIM enabled on every sending service, aligned to your domain</li>
+      <li>DMARC published at <code>p=none</code> with a working <code>rua</code> address</li>
+      <li>Reports reviewed before any enforcement change</li>
+      <li>Test messages show three passes in Gmail</li>
+    </ul>
+
+    <h2>Where to go next</h2>
+    <p>Authentication is the foundation. Once it is in place, the quality of your sequences decides what happens in the inbox. Continue with <a href="/welcome-email-automation-guide">how to build a welcome email automation</a>, plan the flow with the <a href="/welcome-email-automation-planner">workflow planner</a>, and review <a href="/blog/email-automation-best-practices">email automation best practices</a>. To see a worked workflow built on this setup, open the <a href="/blog/brevo-welcome-automation-demo">Brevo welcome automation demo</a>.</p>
+    <p><em>DNS interfaces and provider rules change. Check your DNS host's and email platform's current instructions before publishing records.</em></p>
+    <p class="note">Try the <a href="/tools/dmarc-record-generator">free DMARC Record Generator</a> to build and copy your record, and read the other <a href="/blog">practical email automation guides</a>.</p>
+  </article>
+</main>
+<footer class="site-footer"><div class="wrap"><p><a href="/">Email Automation Blueprint</a> · <a href="/blog">Blog</a> · <a href="/welcome-email-automation-guide">Free guide</a> · <a href="/welcome-email-automation-planner">Planner</a> · <a href="/welcome-email-automation-testing-checklist">Checklist</a> · <a href="/tools/dmarc-record-generator">DMARC tool</a></p><p class="small">© 2026 Barusology Initiative. Educational guidance only.</p></div></footer>
+</body>
+</html>
