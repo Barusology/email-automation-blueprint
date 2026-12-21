@@ -201,5 +201,57 @@ Value: v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com</pre>
   });
 })();
 </script>
+<script>
+  (function () {
+    const CREEM_URL = "https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8";
+    const STORAGE_KEY = "pitchr_code";
+
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get("pitchr");
+    if (urlCode && urlCode.trim()) {
+      sessionStorage.setItem(STORAGE_KEY, urlCode.trim());
+    }
+
+    function getSavedCode() {
+      const code = sessionStorage.getItem(STORAGE_KEY);
+      return code ? code.trim() : "";
+    }
+
+    function buildCheckoutUrl(code) {
+      const checkoutUrl = new URL(CREEM_URL);
+      checkoutUrl.searchParams.set("pitchr", code);
+      return checkoutUrl.toString();
+    }
+
+    function applyCode() {
+      const code = getSavedCode();
+      if (!code) return;
+
+      const targetUrl = buildCheckoutUrl(code);
+      document.querySelectorAll('a[href*="creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8"]').forEach((link) => {
+        link.href = targetUrl;
+      });
+    }
+
+    applyCode();
+    window.addEventListener("DOMContentLoaded", applyCode);
+
+    document.addEventListener("click", (event) => {
+      const code = getSavedCode();
+      if (!code) return;
+
+      const trigger = event.target.closest('a[href*="creem.io"], button[data-creem], [data-checkout="creem"]');
+      if (!trigger) return;
+
+      const targetUrl = buildCheckoutUrl(code);
+      if (trigger.tagName === "A") {
+        trigger.href = targetUrl;
+      } else {
+        event.preventDefault();
+        window.location.href = targetUrl;
+      }
+    });
+  })();
+</script>
 </body>
 </html>

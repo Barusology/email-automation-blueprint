@@ -10,7 +10,7 @@
 - [Email Automation Blog](https://emailpro.website/blog): Practical guides on welcome sequences, drip campaigns, abandoned carts, testing, and best practices.
 
 ## Paid Educational Product
-- [The Email Automation Blueprint ($10)](https://emailpro.website/): 32-page illustrated PDF and editable Word SOPs covering workspace setup, list building, welcome sequences, cart recovery, and client acquisition for Mailchimp, Kit, ActiveCampaign, Brevo, Klaviyo, and HubSpot.
+- [The Email Automation Blueprint ($99)](https://emailpro.website/): 32-page illustrated PDF and editable Word SOPs covering workspace setup, list building, welcome sequences, cart recovery, and client acquisition for Mailchimp, Kit, ActiveCampaign, Brevo, Klaviyo, and HubSpot.
 
 ## Company and Legal
 - Operated by Barusology Initiative.

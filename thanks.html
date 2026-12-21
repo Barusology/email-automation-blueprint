@@ -97,14 +97,19 @@
 
       function getPitchrCode() {
         try {
+          const fromSession = sessionStorage.getItem(STORAGE_KEY);
+          if (fromSession) return fromSession.trim();
+        } catch (_) {}
+
+        try {
           const fromStorage = localStorage.getItem(STORAGE_KEY);
-          if (fromStorage) return fromStorage.toUpperCase();
+          if (fromStorage) return fromStorage.trim();
         } catch (_) {}
 
         const match = document.cookie.match(
           new RegExp("(?:^|; )" + STORAGE_KEY + "=([^;]+)")
         );
-        return match ? decodeURIComponent(match[1]).toUpperCase() : null;
+        return match ? decodeURIComponent(match[1]).trim() : null;
       }
 
       window.addEventListener("DOMContentLoaded", function () {

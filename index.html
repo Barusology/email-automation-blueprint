@@ -10,31 +10,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>
-  (function () {
-    const PARAM = "pitchr";
-    const STORAGE_KEY = "pitchr_code";
-    const MAX_AGE_DAYS = 30;
-
-    const params = new URLSearchParams(window.location.search);
-    const incoming = params.get(PARAM);
-
-    if (incoming && /^[A-Za-z0-9_-]{2,32}$/.test(incoming)) {
-      const code = incoming.toUpperCase();
-      try { localStorage.setItem(STORAGE_KEY, code); } catch (_) {}
-      document.cookie = `${STORAGE_KEY}=${encodeURIComponent(code)}; max-age=${MAX_AGE_DAYS * 86400}; path=/; SameSite=Lax`;
-    }
-
-    window.getPitchrCode = function () {
-      try {
-        const ls = localStorage.getItem(STORAGE_KEY);
-        if (ls) return ls;
-      } catch (_) {}
-      const match = document.cookie.match(new RegExp(`(?:^|; )${STORAGE_KEY}=([^;]+)`));
-      return match ? decodeURIComponent(match[1]) : null;
-    };
-  })();
-</script>
 <title>Email Automation Blueprint | Workflow Guide &amp; Templates</title>
 <meta name="description" content="Learn to build permission-based email automations: welcome sequences, cart recovery workflows, templates and a free planner.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -91,7 +66,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "@type": "Offer",
         "url": "https://emailpro.website/",
         "priceCurrency": "USD",
-        "price": "10.00",
+        "price": "99.00",
         "availability": "https://schema.org/InStock",
         "hasMerchantReturnPolicy": {
           "@type": "MerchantReturnPolicy",
@@ -668,7 +643,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="microcopy" style="color:#9CC3CA;">Instant digital download. Nothing shipped, no waiting.</div>
         </div>
         <div class="price-box">
-          <div class="price"><sup>$</sup>10</div>
+          <div class="price"><sup>$</sup>99</div>
           <div class="price-note">one-time payment · lifetime access</div>
           <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="btn-primary">Get Instant Access →</a>
           <div class="guarantee-line">🔒 30-day money-back guarantee</div>
@@ -716,7 +691,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>Start with the free guide, then decide what you need.</h2>
     <p>Read the welcome automation guide and the blog, or get the full Blueprint with every project, worksheet, and template.</p>
     <a href="welcome-email-automation-guide" class="btn-primary">Read the free guide</a>
-    <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="btn-ghost" style="margin-left:16px;">Get the Blueprint — $10</a>
+    <a href="https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8" class="btn-ghost" style="margin-left:16px;">Get the Blueprint — $99</a>
   </div>
 </section>
 </main>
@@ -764,18 +739,56 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <script>
-  document.addEventListener("click", function (e) {
-    const btn = e.target.closest('a[href*="creem.io/payment/"]');
-    if (!btn) return;
+  (function () {
+    const CREEM_URL = "https://www.creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8";
+    const STORAGE_KEY = "pitchr_code";
 
-    const code = window.getPitchrCode && window.getPitchrCode();
-    if (!code) return;
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get("pitchr");
+    if (urlCode && urlCode.trim()) {
+      sessionStorage.setItem(STORAGE_KEY, urlCode.trim());
+    }
 
-    e.preventDefault();
-    const url = new URL(btn.href);
-    url.searchParams.set("metadata[pitchr_code]", code);
-    window.location.href = url.toString();
-  });
+    function getSavedCode() {
+      const code = sessionStorage.getItem(STORAGE_KEY);
+      return code ? code.trim() : "";
+    }
+
+    function buildCheckoutUrl(code) {
+      const checkoutUrl = new URL(CREEM_URL);
+      checkoutUrl.searchParams.set("pitchr", code);
+      return checkoutUrl.toString();
+    }
+
+    function applyCode() {
+      const code = getSavedCode();
+      if (!code) return;
+
+      const targetUrl = buildCheckoutUrl(code);
+      document.querySelectorAll('a[href*="creem.io/payment/prod_7KMOwGsqSYcldoZPmJBjJ8"]').forEach((link) => {
+        link.href = targetUrl;
+      });
+    }
+
+    applyCode();
+    window.addEventListener("DOMContentLoaded", applyCode);
+
+    document.addEventListener("click", (event) => {
+      const code = getSavedCode();
+      if (!code) return;
+
+      const trigger = event.target.closest('a[href*="creem.io"], button[data-creem], [data-checkout="creem"]');
+      if (!trigger) return;
+
+      const targetUrl = buildCheckoutUrl(code);
+      if (trigger.tagName === "A") {
+        trigger.href = targetUrl;
+      } else {
+        event.preventDefault();
+        window.location.href = targetUrl;
+      }
+    });
+  })();
 </script>
 
 </body>
