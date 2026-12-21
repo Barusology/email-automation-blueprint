@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Thank you — emailpro</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-deep: #0B2A4A;
+      --blue-darker: #071B2F;
+      --cyan: #7FE3EE;
+      --paper: #F3EFE4;
+      --ink: #16232E;
+      --ink-soft: #495566;
+      --gold: #E8A94A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 560px;
+      padding: 40px 32px;
+      background: var(--blue-deep);
+      color: #EAF6F8;
+      border-radius: 14px;
+      border: 1px solid rgba(127, 227, 238, 0.32);
+      box-shadow: 0 18px 40px rgba(7, 27, 47, 0.18);
+    }
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: var(--blue-darker);
+      font-size: 1.4rem;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 14px;
+      color: #B9D9DF;
+    }
+    .details {
+      margin: 24px 0;
+      padding: 18px 20px;
+      background: rgba(127, 227, 238, 0.08);
+      border: 1px solid rgba(127, 227, 238, 0.2);
+      border-radius: 10px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding: 8px 0;
+    }
+    .row + .row { border-top: 1px solid rgba(127, 227, 238, 0.14); }
+    .label { color: #9CC3CA; font-size: 0.9rem; }
+    strong { color: #FFFFFF; font-weight: 600; }
+    a.back {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a.back:hover { text-decoration: underline; }
+  </style>
+  <script>
+    (function () {
+      const STORAGE_KEY = "pitchr_code"; // Must match index.html
+
+      function getPitchrCode() {
+        try {
+          const fromStorage = localStorage.getItem(STORAGE_KEY);
+          if (fromStorage) return fromStorage.toUpperCase();
+        } catch (_) {}
+
+        const match = document.cookie.match(
+          new RegExp("(?:^|; )" + STORAGE_KEY + "=([^;]+)")
+        );
+        return match ? decodeURIComponent(match[1]).toUpperCase() : null;
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+        const params = new URLSearchParams(window.location.search);
+        const orderRef =
+          params.get("order_id") ||
+          params.get("checkout_id") ||
+          "Check your Creem receipt email";
+        const code = getPitchrCode();
+
+        document.getElementById("order-ref").textContent = orderRef;
+        document.getElementById("seller-code").textContent = code || "None (direct)";
+      });
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">✉</div>
+    <h1>Thank you for your order</h1>
+    <p>Your payment was received and your Email Automation Blueprint is on its way to your inbox.</p>
+    <div class="details">
+      <div class="row">
+        <span class="label">Order reference</span>
+        <strong id="order-ref">Loading...</strong>
+      </div>
+      <div class="row">
+        <span class="label">Referral code</span>
+        <strong id="seller-code">Loading...</strong>
+      </div>
+    </div>
+    <p>If you need help, reply to your Creem receipt with your order reference.</p>
+    <a class="back" href="/">Back to emailpro.website</a>
+  </main>
+</body>
+</html>
